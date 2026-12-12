@@ -1,0 +1,1029 @@
+{
+  "schema": "rc2-test-evidence/v1",
+  "generated_at": "2026-12-12T09:40:00Z",
+  "session": "arena/0bb4a5cc-maryam-roshan",
+  "environment": {
+    "os": "Linux sandbox (E2B)",
+    "php": "8.4.28 native (/home/user/local/bin/php, ext-intl ICU76.1)",
+    "composer": "2.7.7",
+    "node": "v22.22.3",
+    "database": "sqlite fixtures; MariaDB 10.11.20 staging (no MySQL 8 available)",
+    "app_env_standalone": "local (proven recipe)",
+    "app_env_runner": "testing (pinned by run-all SUITE_ENV)",
+    "cache": "file store, shared app-root directory; per-suite CACHE_PREFIX by runner",
+    "session_driver": "file",
+    "browser": "playwright CLI1.66 present, NO browser binaries (CDN blocked) → browser suites not runnable",
+    "network": "egress allowlist (github/pypi/npm); packagist + apt + mysql.com blocked"
+  },
+  "artifact_integrity": {
+    "official_rc2_documented_sha256": "4d191cf17ba00d256ea06e915cbf3e4c6b6f7250f784a8b9940b6caf527a3611 (docs/ACCEPTANCE_REPORT_RC2_BUILDER_B.md; file bytes not present in workspace)",
+    "workspace_rc2_zip": "vira/dist/viracrm-1.0.0-99e3939bfdd6.zip (source-ref-identical rebuild)",
+    "hash_at_start": "910f9ac4186a0bd0058f5d110c27132a8ea0277963c0232f1a5b22925b0cde0a",
+    "hash_at_end": "910f9ac4186a0bd0058f5d110c27132a8ea0277963c0232f1a5b22925b0cde0a",
+    "unchanged": true
+  },
+  "runs": [
+    {
+      "id": "RC2-RA-1",
+      "name": "run-all --fast (run 1, pre-cleanup)",
+      "command": "node tools/checks/run-all.mjs --fast",
+      "result": "INCOMPLETE (exit2)",
+      "suites": {
+        "total": 108,
+        "executed": 91,
+        "passed": 57,
+        "failed": 34,
+        "skipped": 17
+      },
+      "limitations": [
+        "17 browser suites skipped by --fast (required → run cannot be PASSED)",
+        "stale orphan dev-server held :8080 during this run (killed afterwards)"
+      ],
+      "evidence": "/tmp/rc2_runall_fast.log"
+    },
+    {
+      "id": "RC2-RA-2",
+      "name": "run-all --fast (run 2, clean environment)",
+      "command": "node tools/checks/run-all.mjs --fast",
+      "result": "INCOMPLETE (exit2)",
+      "suites": {
+        "total": 108,
+        "executed": 91,
+        "passed": 58,
+        "failed": 33,
+        "skipped": 17
+      },
+      "assertions": {
+        "reported": 1097,
+        "passed": 1028,
+        "failed": 69
+      },
+      "isolation": "shared repository database untouched (digest c6f79f6dc4d056b3…)",
+      "limitations": [
+        "17 browser suites skipped by --fast (required)",
+        "33 failures dominated by shared file-cache login-throttle interference (see isolation re-runs)"
+      ],
+      "evidence": "/tmp/rc2_runall_fast2.log"
+    }
+  ],
+  "suites_run2": [
+    {
+      "id": "unit",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 58.3
+    },
+    {
+      "id": "views",
+      "result": "PASS",
+      "passed": 133,
+      "total": 133,
+      "duration_s": 0.2
+    },
+    {
+      "id": "authorization",
+      "result": "PASS",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.4
+    },
+    {
+      "id": "policies",
+      "result": "PASS",
+      "passed": 14,
+      "total": 14,
+      "duration_s": 1.1
+    },
+    {
+      "id": "route-permissions",
+      "result": "PASS",
+      "passed": 4,
+      "total": 4,
+      "duration_s": 0.1
+    },
+    {
+      "id": "cutover-runbook",
+      "result": "PASS",
+      "passed": 18,
+      "total": 18,
+      "duration_s": 0
+    },
+    {
+      "id": "composer-lock",
+      "result": "PASS",
+      "passed": null,
+      "total": null,
+      "duration_s": 0
+    },
+    {
+      "id": "composer-lock-fresh",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.1
+    },
+    {
+      "id": "ext-declarations",
+      "result": "FAIL",
+      "passed": 3,
+      "total": 4,
+      "duration_s": 0
+    },
+    {
+      "id": "file-retention-suite",
+      "result": "PASS",
+      "passed": 10,
+      "total": 10,
+      "duration_s": 1.8
+    },
+    {
+      "id": "tls-proxy",
+      "result": "FAIL",
+      "passed": 9,
+      "total": 12,
+      "duration_s": 17.2
+    },
+    {
+      "id": "navigation-clarity",
+      "result": "PASS",
+      "passed": 11,
+      "total": 11,
+      "duration_s": 4.9
+    },
+    {
+      "id": "route-smoke",
+      "result": "PASS",
+      "passed": 8,
+      "total": 8,
+      "duration_s": 30
+    },
+    {
+      "id": "composer-integrity",
+      "result": "PASS",
+      "passed": 11,
+      "total": 11,
+      "duration_s": 0.8
+    },
+    {
+      "id": "query-performance",
+      "result": "PASS",
+      "passed": 19,
+      "total": 19,
+      "duration_s": 1.3
+    },
+    {
+      "id": "source-extraction",
+      "result": "PASS",
+      "passed": 4,
+      "total": 4,
+      "duration_s": 0
+    },
+    {
+      "id": "ui-evidence",
+      "result": "PASS",
+      "passed": 4,
+      "total": 4,
+      "duration_s": 0
+    },
+    {
+      "id": "acceptance-consistency",
+      "result": "PASS",
+      "passed": 6,
+      "total": 6,
+      "duration_s": 0.5
+    },
+    {
+      "id": "docs-integrity",
+      "result": "FAIL",
+      "passed": 66,
+      "total": 68,
+      "duration_s": 8.6
+    },
+    {
+      "id": "flow-login",
+      "result": "PASS",
+      "passed": 9,
+      "total": 9,
+      "duration_s": 2.7
+    },
+    {
+      "id": "flow-authed",
+      "result": "PASS",
+      "passed": 20,
+      "total": 20,
+      "duration_s": 4.6
+    },
+    {
+      "id": "flow-authz",
+      "result": "PASS",
+      "passed": 11,
+      "total": 11,
+      "duration_s": 2.7
+    },
+    {
+      "id": "flow-crud",
+      "result": "PASS",
+      "passed": 18,
+      "total": 18,
+      "duration_s": 4.4
+    },
+    {
+      "id": "customer-create",
+      "result": "PASS",
+      "passed": 8,
+      "total": 8,
+      "duration_s": 2.8
+    },
+    {
+      "id": "expert-workload",
+      "result": "PASS",
+      "passed": 14,
+      "total": 14,
+      "duration_s": 4
+    },
+    {
+      "id": "project-assignment",
+      "result": "PASS",
+      "passed": 15,
+      "total": 15,
+      "duration_s": 7.2
+    },
+    {
+      "id": "contract-report",
+      "result": "PASS",
+      "passed": 14,
+      "total": 14,
+      "duration_s": 5.5
+    },
+    {
+      "id": "project-keyword",
+      "result": "PASS",
+      "passed": 15,
+      "total": 15,
+      "duration_s": 9.2
+    },
+    {
+      "id": "seo-packages",
+      "result": "PASS",
+      "passed": 14,
+      "total": 14,
+      "duration_s": 7.9
+    },
+    {
+      "id": "seo-website",
+      "result": "PASS",
+      "passed": 14,
+      "total": 14,
+      "duration_s": 6.1
+    },
+    {
+      "id": "migration-safety",
+      "result": "PASS",
+      "passed": 14,
+      "total": 14,
+      "duration_s": 3.1
+    },
+    {
+      "id": "admin-config",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "work-item-report",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "phase4-integration",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.9
+    },
+    {
+      "id": "security-headers",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1.1
+    },
+    {
+      "id": "security-deployment",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 8.2
+    },
+    {
+      "id": "backup-driver-matrix",
+      "result": "PASS",
+      "passed": 23,
+      "total": 23,
+      "duration_s": 2
+    },
+    {
+      "id": "backup-hardening",
+      "result": "PASS",
+      "passed": 16,
+      "total": 16,
+      "duration_s": 2.2
+    },
+    {
+      "id": "flow-projects",
+      "result": "FAIL",
+      "passed": 6,
+      "total": 33,
+      "duration_s": 5.5
+    },
+    {
+      "id": "flow-credentials",
+      "result": "PASS",
+      "passed": 21,
+      "total": 21,
+      "duration_s": 4.7
+    },
+    {
+      "id": "credential-export",
+      "result": "PASS",
+      "passed": 13,
+      "total": 13,
+      "duration_s": 7.2
+    },
+    {
+      "id": "audit-log-page",
+      "result": "PASS",
+      "passed": 16,
+      "total": 16,
+      "duration_s": 6.9
+    },
+    {
+      "id": "settings-page",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 5.6
+    },
+    {
+      "id": "global-search",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "contracts-flow",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "attachments-flow",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.9
+    },
+    {
+      "id": "reminder-window",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.9
+    },
+    {
+      "id": "reminder-e2e",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "reschedule",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.9
+    },
+    {
+      "id": "app-env-immutability",
+      "result": "PASS",
+      "passed": 5,
+      "total": 5,
+      "duration_s": 2.8
+    },
+    {
+      "id": "evidence-protection",
+      "result": "PASS",
+      "passed": 6,
+      "total": 6,
+      "duration_s": 2.1
+    },
+    {
+      "id": "non-superadmin-permissions",
+      "result": "FAIL",
+      "passed": 2,
+      "total": 9,
+      "duration_s": 3.7
+    },
+    {
+      "id": "security-throttle-idor",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 4.7
+    },
+    {
+      "id": "traceability-map",
+      "result": "PASS",
+      "passed": 10,
+      "total": 10,
+      "duration_s": 0.2
+    },
+    {
+      "id": "backup-private-files",
+      "result": "PASS",
+      "passed": 16,
+      "total": 16,
+      "duration_s": 1.5
+    },
+    {
+      "id": "gates",
+      "result": "FAIL",
+      "passed": 9,
+      "total": 10,
+      "duration_s": 0.1
+    },
+    {
+      "id": "requirements-counts",
+      "result": "PASS",
+      "passed": 10,
+      "total": 10,
+      "duration_s": 0
+    },
+    {
+      "id": "key-management",
+      "result": "PASS",
+      "passed": 11,
+      "total": 11,
+      "duration_s": 0.2
+    },
+    {
+      "id": "rtl-static",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1.2
+    },
+    {
+      "id": "design-system",
+      "result": "PASS",
+      "passed": 14,
+      "total": 14,
+      "duration_s": 0.2
+    },
+    {
+      "id": "a11y-static",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.6
+    },
+    {
+      "id": "form-progressive",
+      "result": "FAIL",
+      "passed": 2,
+      "total": 5,
+      "duration_s": 0.7
+    },
+    {
+      "id": "customer-dossier",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "template-to-pdf",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "pdf-flow",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 2
+    },
+    {
+      "id": "payroll-flow",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.9
+    },
+    {
+      "id": "accounting-flow",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 1
+    },
+    {
+      "id": "organization-flow",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.9
+    },
+    {
+      "id": "work-item-flow",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.9
+    },
+    {
+      "id": "review-seed-check",
+      "result": "PASS",
+      "passed": 5,
+      "total": 5,
+      "duration_s": 1.2
+    },
+    {
+      "id": "e2e-workflows",
+      "result": "FAIL",
+      "passed": 7,
+      "total": 32,
+      "duration_s": 12
+    },
+    {
+      "id": "owner-acceptance",
+      "result": "PASS",
+      "passed": 22,
+      "total": 22,
+      "duration_s": 8.2
+    },
+    {
+      "id": "css-audit",
+      "result": "PASS",
+      "passed": 42,
+      "total": 42,
+      "duration_s": 0
+    },
+    {
+      "id": "css-built",
+      "result": "PASS",
+      "passed": 7,
+      "total": 7,
+      "duration_s": 0
+    },
+    {
+      "id": "contrast",
+      "result": "PASS",
+      "passed": 8,
+      "total": 8,
+      "duration_s": 0
+    },
+    {
+      "id": "unstyled",
+      "result": "PASS",
+      "passed": null,
+      "total": null,
+      "duration_s": 0.1
+    },
+    {
+      "id": "tokens",
+      "result": "PASS",
+      "passed": 90,
+      "total": 90,
+      "duration_s": 0
+    },
+    {
+      "id": "php-unit",
+      "result": "PASS",
+      "passed": 5,
+      "total": 5,
+      "duration_s": 1
+    },
+    {
+      "id": "php-feature",
+      "result": "FAIL",
+      "passed": null,
+      "total": null,
+      "duration_s": 57.8
+    },
+    {
+      "id": "pure-backup",
+      "result": "PASS",
+      "passed": 26,
+      "total": 26,
+      "duration_s": 0
+    },
+    {
+      "id": "pure-core",
+      "result": "PASS",
+      "passed": 42,
+      "total": 42,
+      "duration_s": 0
+    },
+    {
+      "id": "requirements-reconcile",
+      "result": "PASS",
+      "passed": 13,
+      "total": 13,
+      "duration_s": 0
+    },
+    {
+      "id": "xlsx-flow",
+      "result": "PASS",
+      "passed": 16,
+      "total": 16,
+      "duration_s": 4.9
+    },
+    {
+      "id": "scheduler-flow",
+      "result": "PASS",
+      "passed": 6,
+      "total": 6,
+      "duration_s": 0.8
+    },
+    {
+      "id": "xlsx-format",
+      "result": "PASS",
+      "passed": null,
+      "total": null,
+      "duration_s": 0
+    },
+    {
+      "id": "runner-contract",
+      "result": "PASS",
+      "passed": 11,
+      "total": 11,
+      "duration_s": 0.8
+    },
+    {
+      "id": "lock-concurrency",
+      "result": "PASS",
+      "passed": 15,
+      "total": 15,
+      "duration_s": 2.3
+    },
+    {
+      "id": "review-integrity",
+      "result": "PASS",
+      "passed": 9,
+      "total": 9,
+      "duration_s": 0.1
+    },
+    {
+      "id": "decision-audit",
+      "result": "PASS",
+      "passed": 19,
+      "total": 19,
+      "duration_s": 0
+    },
+    {
+      "id": "decision-pack",
+      "result": "PASS",
+      "passed": 2,
+      "total": 2,
+      "duration_s": 0.1
+    },
+    {
+      "id": "review-report",
+      "result": "PASS",
+      "passed": 17,
+      "total": 17,
+      "duration_s": 0
+    }
+  ],
+  "browser_not_run": [
+    "ui-modules",
+    "ui-shots-auth",
+    "calendar",
+    "a11y",
+    "login-shots",
+    "ui-shots",
+    "table-cards",
+    "credential-shots",
+    "version-shots",
+    "overflow-1024",
+    "filter-chips",
+    "regression-matrix",
+    "console-perf",
+    "review-authz",
+    "review-embed",
+    "asset-origin",
+    "asset-basepath"
+  ],
+  "isolated_re_runs": {
+    "unit": {
+      "exit": 255,
+      "passed": null,
+      "total": null,
+      "summary": " FAIL  C4WebSecurityTest                               39 assertions         ✗ T-SEC-02 a tokenless POST to /login is rejected by CSRF (419) — expected 419, got 302 "
+    },
+    "composer-lock-fresh": {
+      "exit": 1,
+      "passed": null,
+      "total": null,
+      "summary": "FAIL  T-COMP-03  composer.lock is stale or missing "
+    },
+    "ext-declarations": {
+      "exit": 1,
+      "passed": 3,
+      "total": 4,
+      "summary": "FAIL  T-EXT-04     content-hash STALE: lock=84d94cf70615fb88488180e98d89b2cc composer.json=a61e9bcd5723bbd89f902c4825d8954f — composer install would re-resolve --- ext-declarations: 3/4 passed --- "
+    },
+    "tls-proxy": {
+      "exit": 1,
+      "passed": 9,
+      "total": 12,
+      "summary": "FAIL  TLS-C-REAL-HANDSHAKE a real TLS handshake through the terminator reaches the application and returns CURL_FAILED: Command failed: curl -sk -o /dev/null -w %{http_code} https://127.0.0.1:39323/login — an actual TLS socket was negotiated, not an HTTP request carrying an X-Forwarded header FAIL  "
+    },
+    "docs-integrity": {
+      "exit": 1,
+      "passed": 66,
+      "total": 68,
+      "summary": "FAIL  T-DOC-deployment-readiness     FAIL: docs/audits/DEPLOYMENT_READINESS.json is stale; re-run without --check. FAIL  T-DOC-release-manifest-current STALE: docs/RELEASE_MANIFEST.md does not match the working tree 66/68 passed "
+    },
+    "admin-config": {
+      "exit": 0,
+      "passed": 24,
+      "total": 24,
+      "summary": "--- admin-config: 24/24 passed --- "
+    },
+    "work-item-report": {
+      "exit": 0,
+      "passed": 13,
+      "total": 13,
+      "summary": "--- work-item-report: 13/13 passed --- "
+    },
+    "phase4-integration": {
+      "exit": 0,
+      "passed": 26,
+      "total": 26,
+      "summary": "--- phase4-integration: 26/26 passed --- "
+    },
+    "security-headers": {
+      "exit": 0,
+      "passed": 16,
+      "total": 16,
+      "summary": "--- security headers: 16/16 passed --- "
+    },
+    "security-deployment": {
+      "exit": 1,
+      "passed": 14,
+      "total": 16,
+      "summary": "FAIL  SD-SESS-ROWGONE authenticated session rows: 0 before POST /logout, 0 after. The row is destroyed rather than flagged, so a captured cookie cannot be replayed FAIL  SD-SESS-EXPIRY aged 0 session(s) to last_activity=1797056462 (7800 s ago); the same cookie works while fresh (200) and is refused "
+    },
+    "flow-projects": {
+      "exit": 0,
+      "passed": 33,
+      "total": 33,
+      "summary": "--- project-flow: 33/33 passed --- "
+    },
+    "settings-page": {
+      "exit": 0,
+      "passed": 24,
+      "total": 24,
+      "summary": "--- settings-page: 24/24 passed --- "
+    },
+    "global-search": {
+      "exit": 0,
+      "passed": 9,
+      "total": 9,
+      "summary": "--- global-search: 9/9 passed --- "
+    },
+    "contracts-flow": {
+      "exit": 0,
+      "passed": 25,
+      "total": 25,
+      "summary": "--- contracts-flow: 25/25 passed --- "
+    },
+    "attachments-flow": {
+      "exit": 0,
+      "passed": 14,
+      "total": 14,
+      "summary": "--- attachments-flow: 14/14 passed --- "
+    },
+    "reminder-window": {
+      "exit": 0,
+      "passed": 13,
+      "total": 13,
+      "summary": "--- reminder-window: 13/13 passed --- "
+    },
+    "reminder-e2e": {
+      "exit": 0,
+      "passed": 13,
+      "total": 13,
+      "summary": "--- reminder-e2e: 13/13 passed --- "
+    },
+    "reschedule": {
+      "exit": 0,
+      "passed": 10,
+      "total": 10,
+      "summary": "--- reschedule: 10/10 passed --- "
+    },
+    "non-superadmin-permissions": {
+      "exit": 0,
+      "passed": 9,
+      "total": 9,
+      "summary": "--- non-superadmin-permissions: 9/9 passed --- "
+    },
+    "security-throttle-idor": {
+      "exit": 1,
+      "passed": 9,
+      "total": 12,
+      "summary": "FAIL  T-SEC-ID-03    GET /customers/8/edit → 302 (403/404 expected); write access is refused as well as read FAIL  T-SEC-ID-04    the request was bounced to /login (http://localhost:8080/login) — that is authentication failing, not authorization --- security-throttle-idor: 9/12 passed --- "
+    },
+    "gates": {
+      "exit": 1,
+      "passed": 9,
+      "total": 10,
+      "summary": "FAIL  T-GATE-01      the register is stale: STALE: tools/gates.json does not match the observed host state. / Run: node tools/generate-gates.mjs /   composerBinary: false -> true --- gates: 9/10 passed --- "
+    },
+    "rtl-static": {
+      "exit": 0,
+      "passed": 8,
+      "total": 8,
+      "summary": "--- rtl-static: 8/8 passed --- "
+    },
+    "a11y-static": {
+      "exit": 0,
+      "passed": 9,
+      "total": 9,
+      "summary": "--- a11y-static: 9/9 passed --- "
+    },
+    "form-progressive": {
+      "exit": 0,
+      "passed": 5,
+      "total": 5,
+      "summary": "--- form-progressive: 5/5 passed --- "
+    },
+    "customer-dossier": {
+      "exit": 0,
+      "passed": 16,
+      "total": 16,
+      "summary": "--- customer-dossier: 16/16 passed --- "
+    },
+    "template-to-pdf": {
+      "exit": 0,
+      "passed": 12,
+      "total": 12,
+      "summary": "--- template-to-pdf: 12/12 passed --- "
+    },
+    "pdf-flow": {
+      "exit": 0,
+      "passed": 44,
+      "total": 44,
+      "summary": "--- pdf-flow: 44/44 passed --- "
+    },
+    "payroll-flow": {
+      "exit": 0,
+      "passed": 27,
+      "total": 27,
+      "summary": "--- payroll-flow: 27/27 passed --- "
+    },
+    "accounting-flow": {
+      "exit": 0,
+      "passed": 19,
+      "total": 19,
+      "summary": "--- accounting-flow: 19/19 passed --- "
+    },
+    "organization-flow": {
+      "exit": 0,
+      "passed": 15,
+      "total": 15,
+      "summary": "--- organization-flow: 15/15 passed --- "
+    },
+    "work-item-flow": {
+      "exit": 0,
+      "passed": 16,
+      "total": 16,
+      "summary": "--- work-item-flow: 16/16 passed --- "
+    },
+    "e2e-workflows": {
+      "exit": 0,
+      "passed": 32,
+      "total": 32,
+      "summary": "--- e2e-workflows: 32/32 passed --- --- e2e-workflows: 32/32 passed --- "
+    },
+    "php-feature": {
+      "exit": 255,
+      "passed": null,
+      "total": null,
+      "summary": " FAIL  C4WebSecurityTest                               39 assertions         ✗ T-SEC-02 a tokenless POST to /login is rejected by CSRF (419) — expected 419, got 302 "
+    }
+  },
+  "standalone_checks": [
+    {
+      "id": "RC2-UNIT-LOCAL",
+      "name": "PHP test suite (standalone, APP_ENV=local)",
+      "command": "APP_ENV=local php -d memory_limit=2048M tests/run.php",
+      "result": "PASS",
+      "passed": 59,
+      "failed": 0,
+      "assertions": 2511,
+      "duration_s": 86.4,
+      "limitations": [
+        "APP_ENV must be exported external-first (CT-05/C4 constraint)"
+      ]
+    },
+    {
+      "id": "RC2-BK",
+      "name": "backup-hardening",
+      "command": "node tools/checks/backup-hardening.mjs (VIRA_PHP_BIN native, DB_CONNECTION=sqlite)",
+      "result": "PASS",
+      "passed": 16,
+      "failed": 0,
+      "limitations": [
+        "product refuses MariaDB dump banner → MySQL8 backup leg untested (G-2)"
+      ]
+    },
+    {
+      "id": "RC2-PDFFLOW",
+      "name": "pdf-flow (native + demo base DB)",
+      "command": "VIRA_BASE_DB=/tmp/vira_pdf_base.sqlite node tools/checks/pdf-flow.mjs",
+      "result": "PASS",
+      "passed": 44,
+      "failed": 0
+    },
+    {
+      "id": "RC2-PDFACC",
+      "name": "verify-pdf-acceptance.py (native + pypdf7.3.1)",
+      "command": "python3 tools/checks/verify-pdf-acceptance.py",
+      "result": "PASS",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "id": "RC2-PDFVECTORS",
+      "name": "PDF password derivation vectors PHP vs independent Python",
+      "command": "python3 /tmp/rc2_pdf_verify.py",
+      "result": "PASS",
+      "passed": 14,
+      "failed": 0,
+      "plus": "behavioral checks: open/wrong-reject/no-plaintext/Persian-RTL all pass",
+      "limitations": [
+        "synthetic fixture keys only; no real user passwords"
+      ]
+    },
+    {
+      "id": "RC2-BOOT",
+      "name": "RC2 extract + boot + install-check",
+      "command": "php artisan key:generate/migrate/db:seed + vira:install-check on /tmp/rc2-extract/viracrm-1.0.0",
+      "result": "PASS",
+      "checks": 25,
+      "failed": 0,
+      "warned": 7
+    },
+    {
+      "id": "RC2-MAKE-DB",
+      "name": "regression test DB build",
+      "command": "VIRA_TEST_DB=/tmp/vira-regression.sqlite VIRA_TEST_DEMO=1 node docs/tools/php-cli.mjs tools/checks/make-test-db.php",
+      "result": "PASS",
+      "note": "66 tables, demo data, customer_phones skipped per C-4"
+    }
+  ],
+  "blocked_or_not_run": [
+    {
+      "id": "G-2",
+      "name": "MySQL 8 verification",
+      "result": "BLOCKED",
+      "reason": "no MySQL 8 obtainable in sandbox (no container runtime, apt egress blocked, only MariaDB 10.11)"
+    },
+    {
+      "id": "G-3",
+      "name": "TLS infrastructure (DNS/cert/chain/SNI/renewal)",
+      "result": "BLOCKED",
+      "reason": "no domain/certificate; egress blocks arbitrary TLS"
+    },
+    {
+      "id": "G-5",
+      "name": "composer update --lock + validate --strict",
+      "result": "BLOCKED",
+      "reason": "packagist unreachable (curl35); offline mode cancels; lock untouched"
+    },
+    {
+      "id": "G-6",
+      "name": "cPanel staging install + URL test",
+      "result": "BLOCKED",
+      "reason": "no cPanel access/URL/credentials provided"
+    },
+    {
+      "id": "RC2-BROWSER",
+      "name": "17 required browser suites (screenshots, a11y browser, calendar, console-perf, review-authz/embed, asset-origin/basepath)",
+      "result": "NOT RUN",
+      "reason": "no browser binaries; playwright CDN outside egress allowlist"
+    }
+  ]
+}
