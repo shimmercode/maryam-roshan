@@ -1,0 +1,80 @@
+/* =========================================================================
+   حسابداری — تراز آزمایشی، دفاتر و صورت‌های مالی.
+   Tokens only: every colour resolves through --mr-*, so dark mode needs no
+   separate rules here.
+   ========================================================================= */
+
+/* ------------------------------------------------- سطرهای صورت مالی --- */
+/* سلسله‌مراتب صورت مالی با وزن و پس‌زمینه خوانده می‌شود، نه با خط‌کشی
+   پررنگ؛ جدول‌های مالی بلندند و خط زیاد چشم را خسته می‌کند. */
+
+.acc-indent > td:first-child,
+td.acc-indent {
+  padding-inline-start: var(--mr-s5);
+}
+
+.acc-group > td {
+  background: var(--mr-surface-2, var(--mr-canvas));
+  font-weight: 700;
+  color: var(--mr-ink);
+}
+
+.acc-total > td {
+  border-top: 1px solid var(--mr-line);
+  font-weight: 600;
+}
+
+.acc-subtotal > td {
+  background: var(--mr-primary-soft);
+  font-weight: 700;
+}
+
+/* جمع نهایی: دو خط بالای عدد، قرارداد دیرینه صورت‌های مالی. */
+.acc-final > td {
+  border-top: 3px double var(--mr-ink);
+  background: var(--mr-surface-2, var(--mr-canvas));
+  font-weight: 700;
+  font-size: var(--mr-fs-md);
+}
+
+/* --------------------------------------------- سطر برچسب/مقدار ساده --- */
+.pr-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--mr-s4);
+  padding: var(--mr-s3) 0;
+  border-bottom: 1px dashed var(--mr-line);
+}
+.pr-row:last-child { border-bottom: 0; }
+
+.pr-row__label { color: var(--mr-muted); font-size: var(--mr-fs-sm); }
+.pr-row__value { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------ چک‌باکس خطی --- */
+.mr-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mr-s2);
+  cursor: pointer;
+  font-size: var(--mr-fs-sm);
+  white-space: nowrap;
+}
+.mr-check input { accent-color: var(--mr-primary); }
+
+/* ------------------------------------------------------------- چاپ --- */
+@media print {
+  /* در نسخه چاپی فقط اعداد می‌مانند: فیلترها، دکمه‌ها و ناوبری می‌روند. */
+  .mr-no-print,
+  .mr-sidebar,
+  .mr-topbar,
+  .mr-page-head .mr-btn { display: none !important; }
+
+  .mr-card {
+    box-shadow: none;
+    border: 1px solid #999;
+    break-inside: avoid;
+  }
+
+  .acc-final > td { border-top: 3px double #000; }
+}

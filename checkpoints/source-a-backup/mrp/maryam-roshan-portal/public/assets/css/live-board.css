@@ -1,0 +1,94 @@
+/* ---------------------------------------------------------------------------
+ * تخته وضعیت زنده — mockup vocabulary (.kg/.kc, .card/.ch, .rg/.rc, .csg/.pc,
+ * .al/.ai). The base rules of those classes live in mockup.css; this file only
+ * adds the live-state accents (free / busy / overrun / offline) and the
+ * status bar.
+ * ------------------------------------------------------------------------- */
+
+.lb-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.lb-live {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px;
+    background: var(--surface); font-size: 11px; color: var(--text-muted);
+}
+.lb-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--success);
+    box-shadow: 0 0 0 0 rgba(46, 158, 107, .55); animation: lb-pulse 2s infinite;
+}
+.lb-live.is-stale .lb-dot { background: var(--danger); animation: none; }
+.lb-live.is-syncing .lb-dot { background: var(--accent); }
+@keyframes lb-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(46, 158, 107, .55); }
+    70%  { box-shadow: 0 0 0 8px rgba(46, 158, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 158, 107, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .lb-dot { animation: none; } }
+.lb-note { font-size: 11px; color: var(--danger); }
+.lb-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10px; color: var(--text-muted); align-items: center; }
+.lb-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.lg { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.lg.free { background: var(--success); } .lg.busy { background: var(--accent); }
+.lg.over { background: var(--danger); }  .lg.off  { background: var(--text-light); }
+
+/* resources + alerts side by side, like the mockup's dg3 rhythm */
+.lb-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 14px; }
+.lb-cols > .card { margin-bottom: 0; }
+@media (max-width: 1200px) { .lb-cols { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------- resource cards -- */
+#lbResources .rc {
+    position: relative; overflow: hidden; transition: var(--tr, .2s ease);
+    display: flex; flex-direction: column; align-items: center;
+}
+#lbResources .rc::before {
+    content: ''; position: absolute; top: 0; inset-inline: 0; height: 3px; background: var(--success);
+}
+#lbResources .rc:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+#lbResources .rc.st-free i.bi:first-child { color: var(--success); }
+#lbResources .rc.st-busy::before { background: var(--accent); }
+#lbResources .rc.st-busy { background: rgba(70, 144, 191, .05); }
+#lbResources .rc.st-over::before { background: var(--danger); }
+#lbResources .rc.st-over { background: rgba(217, 83, 79, .06); border-color: rgba(217, 83, 79, .35); }
+#lbResources .rc.st-over i.bi:first-child { color: var(--danger); }
+#lbResources .rc.st-off { opacity: .6; }
+#lbResources .rc.st-off::before { background: var(--text-light); }
+#lbResources .rc.st-off i.bi:first-child { color: var(--text-light); }
+#lbResources .rc.is-flash { animation: lb-flash 1.4s ease 2; }
+@keyframes lb-flash { 50% { box-shadow: 0 0 0 4px rgba(46, 158, 107, .35); } }
+
+.rc-staff { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 11px; font-weight: 700; }
+.rc-sw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.rc .rc-line { font-size: 10px; color: var(--text); margin-top: 3px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc .rc-time { font-size: 9px; color: var(--text-muted); margin-top: 4px; }
+.rc .rc-time b { color: var(--danger); }
+.rc-act {
+    margin-top: 8px; font-size: 10px; font-weight: 600; color: var(--accent);
+    padding: 3px 10px; border: 1px dashed var(--accent); border-radius: 20px;
+}
+.rc-act:hover { background: var(--accent); color: #fff; }
+
+/* ----------------------------------------------------------- staff cards -- */
+#lbStaff .pc { position: relative; }
+#lbStaff .pc.st-busy { border-inline-start: 3px solid var(--accent); }
+#lbStaff .pc.st-idle { border-inline-start: 3px solid var(--warning); background: rgba(224, 164, 58, .05); }
+#lbStaff .pc.st-over { border-inline-start: 3px solid var(--danger); background: rgba(217, 83, 79, .05); }
+#lbStaff .pc.st-off  { opacity: .7; }
+#lbStaff .pt2 .bs { flex-shrink: 0; }
+.pc-line { font-size: 11px; color: var(--text); min-height: 32px; margin-bottom: 10px; line-height: 1.7; }
+.pc-line i { color: var(--accent); }
+#lbStaff .ps { margin-bottom: 0; }
+
+/* -------------------------------------------------------------- alerts -- */
+#lbAlerts .ai { transition: var(--tr, .2s ease); color: inherit; }
+#lbAlerts .ai:hover { background: var(--border); }
+#lbAlertCount { margin-inline-start: 4px; }
+
+.lb-empty {
+    grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 26px 10px; text-align: center; color: var(--text-muted); font-size: 11px;
+}
+.lb-empty i { font-size: 28px; color: var(--text-light); }
+.lb-empty strong { color: var(--text); font-size: 12px; }

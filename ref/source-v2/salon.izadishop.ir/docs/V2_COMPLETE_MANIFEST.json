@@ -1,0 +1,48 @@
+{
+  "version": "2.1.0-complete",
+  "accounting_workspace": {
+    "separate_tab": true,
+    "education": true,
+    "sections": [
+      "invoices",
+      "payments",
+      "wallet",
+      "commission",
+      "cost",
+      "profitability",
+      "journal",
+      "ledger",
+      "trial_balance",
+      "financial_statements",
+      "chart_of_accounts",
+      "fiscal_periods",
+      "reconciliation"
+    ]
+  },
+  "roles": [
+    "ADMIN",
+    "SUPERVISOR",
+    "CUSTOMER"
+  ],
+  "calendar": {
+    "display": "jalali",
+    "storage": "canonical_timestamp"
+  },
+  "checkout": {
+    "server_recalculates_totals": true,
+    "legacy_item_id_normalization": true,
+    "invoice_state_machine": [
+      "draft",
+      "issued",
+      "partially_paid",
+      "paid",
+      "voided"
+    ]
+  },
+  "ai": {
+    "backend_only": true,
+    "auditable": true,
+    "provider_agnostic": true
+  },
+  "modules": 30
+}

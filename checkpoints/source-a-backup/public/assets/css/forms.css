@@ -1,0 +1,462 @@
+/* =========================================================================
+   Forms Engine — Workspace, lists and print.
+   Tokens only: every colour resolves through --mr-*, so dark mode needs no
+   separate rules here.
+   ========================================================================= */
+
+/* ------------------------------------------------------------- Workspace */
+.fw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--mr-s5);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .fw-layout { grid-template-columns: minmax(0, 1fr); }
+  /* On a phone the actions matter more than the history, so the sidebar
+     moves above the long form rather than below it. */
+  .fw-side { order: -1; }
+}
+
+.fw-side { position: sticky; top: calc(var(--mr-topbar-h) + var(--mr-s4)); }
+@media (max-width: 1100px) { .fw-side { position: static; } }
+
+/* Field grid — width is declared per field in the schema. */
+.fw-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--mr-s4);
+}
+.fw-field { display: flex; flex-direction: column; min-width: 0; }
+.fw-field--full  { grid-column: span 6; }
+.fw-field--half  { grid-column: span 3; }
+.fw-field--third { grid-column: span 2; }
+
+/* Mobile-first reality: staff fill these on a phone between clients. */
+@media (max-width: 760px) {
+  .fw-grid { grid-template-columns: minmax(0, 1fr); gap: var(--mr-s3); }
+  .fw-field--full, .fw-field--half, .fw-field--third { grid-column: span 1; }
+}
+
+.fw-heading {
+  font-weight: 700;
+  font-size: var(--mr-fs-lg);
+  color: var(--mr-ink);
+  padding-top: var(--mr-s3);
+  border-top: 1px solid var(--mr-line);
+}
+.fw-req { color: var(--mr-danger); margin-inline-start: 2px; }
+.fw-hint { font-size: var(--mr-fs-xs); color: var(--mr-muted); margin-top: 4px; }
+
+.fw-field .mr-error {
+  display: none;
+  font-size: var(--mr-fs-xs);
+  color: var(--mr-danger);
+  margin-top: 4px;
+}
+.fw-field .mr-error.is-visible { display: block; }
+.fw-field.has-error .mr-input,
+.fw-field.has-error .mr-select,
+.fw-field.has-error .mr-textarea { border-color: var(--mr-danger); }
+
+/* Choices (radio / checklist) */
+.fw-choices { display: flex; flex-wrap: wrap; gap: var(--mr-s2); }
+.fw-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mr-s2);
+  padding: 8px 12px;
+  min-height: 42px;
+  border: 1px solid var(--mr-line);
+  border-radius: var(--mr-radius-sm);
+  background: var(--mr-surface-2);
+  font-size: var(--mr-fs-sm);
+  cursor: pointer;
+}
+.fw-choice:has(input:checked) {
+  border-color: var(--mr-primary);
+  background: var(--mr-primary-soft);
+  color: var(--mr-primary);
+}
+.fw-choice input { accent-color: var(--mr-primary); width: 18px; height: 18px; }
+.fw-choice--single { max-width: 160px; }
+
+/* Score field */
+.fw-score { display: flex; align-items: center; gap: var(--mr-s3); }
+.fw-score .mr-input { max-width: 120px; }
+.fw-score__range { font-size: var(--mr-fs-xs); color: var(--mr-muted); white-space: nowrap; }
+
+/* Computed fields are visibly not editable, so nobody tries. */
+input[data-computed] {
+  background: var(--mr-surface-3);
+  font-weight: 700;
+  color: var(--mr-primary);
+  cursor: not-allowed;
+}
+
+/* Sticky action bar — the save buttons must never be a scroll away. */
+.fw-actionbar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mr-s3);
+  padding: var(--mr-s3) var(--mr-s4);
+  margin-top: var(--mr-s4);
+  background: var(--mr-surface);
+  border: 1px solid var(--mr-line);
+  border-radius: var(--mr-radius);
+  box-shadow: var(--mr-shadow);
+  z-index: 20;
+}
+@media (max-width: 640px) {
+  .fw-actionbar { flex-wrap: wrap; }
+  .fw-actionbar .mr-btn { flex: 1 1 auto; min-height: 46px; }
+}
+.fw-saved { margin-inline-end: auto; font-size: var(--mr-fs-xs); color: var(--mr-muted); }
+.fw-saved.is-saving { color: var(--mr-warning); }
+.fw-saved.is-saved  { color: var(--mr-success); }
+.fw-saved.is-failed { color: var(--mr-danger); }
+
+.fw-action { margin-bottom: var(--mr-s3); }
+.fw-action:last-child { margin-bottom: 0; }
+
+/* Score summary */
+.fw-score-total { text-align: center; margin-bottom: var(--mr-s3); }
+.fw-score-total__value {
+  display: block;
+  font-size: var(--mr-fs-3xl);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mr-primary);
+}
+.fw-score-total__label { font-size: var(--mr-fs-xs); color: var(--mr-muted); }
+.fw-score-bar {
+  height: 8px;
+  border-radius: var(--mr-radius-pill);
+  background: var(--mr-surface-3);
+  overflow: hidden;
+}
+.fw-score-bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mr-primary), var(--mr-accent));
+  transition: width var(--mr-dur) var(--mr-ease);
+}
+
+/* History timeline */
+.fw-history { max-height: 420px; overflow-y: auto; }
+.fw-history__item { display: flex; gap: var(--mr-s3); padding-bottom: var(--mr-s4); position: relative; }
+.fw-history__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 16px;
+  bottom: 0;
+  width: 2px;
+  background: var(--mr-line);
+}
+.fw-history__dot {
+  flex: 0 0 12px;
+  width: 12px; height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--mr-muted);
+  position: relative;
+  z-index: 1;
+}
+.fw-history__dot[data-tone="success"] { background: var(--mr-success); }
+.fw-history__dot[data-tone="danger"]  { background: var(--mr-danger); }
+.fw-history__dot[data-tone="warning"] { background: var(--mr-warning); }
+.fw-history__dot[data-tone="primary"] { background: var(--mr-primary); }
+.fw-history__dot[data-tone="info"]    { background: var(--mr-info); }
+.fw-history__title { font-size: var(--mr-fs-sm); font-weight: 500; }
+.fw-history__meta  { font-size: var(--mr-fs-xs); color: var(--mr-muted); }
+.fw-history__comment {
+  margin-top: 4px;
+  padding: 6px 10px;
+  font-size: var(--mr-fs-xs);
+  background: var(--mr-surface-2);
+  border-radius: var(--mr-radius-sm);
+}
+
+/* ------------------------------------------------------- Form card grid */
+.form-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--mr-s4);
+}
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mr-s2);
+  padding: var(--mr-s4);
+  background: var(--mr-surface);
+  border: 1px solid var(--mr-line);
+  border-radius: var(--mr-radius);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--mr-dur) var(--mr-ease), box-shadow var(--mr-dur) var(--mr-ease);
+}
+.form-card:hover { transform: translateY(-2px); box-shadow: var(--mr-shadow); }
+.form-card__icon {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: var(--mr-radius-sm);
+  background: var(--mr-primary-soft);
+  color: var(--mr-primary);
+  font-size: 1.15rem;
+}
+.form-card__title { font-weight: 600; font-size: var(--mr-fs-md); }
+.form-card__desc  { font-size: var(--mr-fs-xs); color: var(--mr-muted); flex: 1; }
+.form-card__meta  { display: flex; gap: var(--mr-s3); font-size: var(--mr-fs-xs); color: var(--mr-muted); }
+
+/* ------------------------------------------------------------- Printing */
+@media print {
+  .mr-no-print, .fw-side, .mr-sidebar, .mr-topbar, .fw-actionbar { display: none !important; }
+  .fw-layout { grid-template-columns: 1fr; }
+  .mr-card { border: 1px solid #ccc; box-shadow: none; break-inside: avoid; }
+  .fw-field { break-inside: avoid; }
+  body { background: #fff; color: #000; }
+}
+
+/* Badge tones used by FormWorkflowService::tone() that app.css does not define. */
+.mr-badge--muted   { background: var(--mr-surface-3);   color: var(--mr-muted); }
+.mr-badge--primary { background: var(--mr-primary-soft); color: var(--mr-primary); }
+
+/* Filter chips + section headings (shared by the forms screens). */
+.mr-chips { display: flex; flex-wrap: wrap; gap: var(--mr-s2); }
+.mr-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--mr-line);
+  border-radius: var(--mr-radius-pill);
+  background: var(--mr-surface);
+  color: var(--mr-muted);
+  font-size: var(--mr-fs-sm);
+  text-decoration: none;
+  transition: all var(--mr-dur) var(--mr-ease);
+}
+.mr-chip:hover { color: var(--mr-ink); border-color: var(--mr-primary); }
+.mr-chip.is-active {
+  background: var(--mr-primary);
+  border-color: var(--mr-primary);
+  color: #fff;
+}
+[data-theme="dark"] .mr-chip.is-active { color: var(--mr-canvas); }
+
+.mr-section-title {
+  font-size: var(--mr-fs-lg);
+  font-weight: 700;
+  margin: var(--mr-s5) 0 var(--mr-s3);
+  padding-inline-start: var(--mr-s3);
+  border-inline-start: 3px solid var(--mr-primary);
+}
+
+/* ------------------------------------------------ رتبه و اقدام مدیریتی */
+.fw-rank {
+  display: flex; align-items: center; gap: var(--mr-s3);
+  margin-bottom: var(--mr-s4);
+}
+.fw-rank__badge { font-size: var(--mr-fs-md); padding: 6px 16px; }
+.fw-rank__outcome { color: var(--mr-muted); font-size: var(--mr-fs-sm); }
+.fw-rank__meta { margin: 0; font-size: var(--mr-fs-sm); }
+.fw-rank__meta dt {
+  font-weight: 600; color: var(--mr-muted);
+  font-size: var(--mr-fs-xs); margin-top: var(--mr-s3);
+}
+.fw-rank__meta dd { margin: 2px 0 0; line-height: 1.7; }
+
+/* ===========================================================================
+   پنل کشویی فرم (Form Panel / Drawer)
+   ---------------------------------------------------------------------------
+   الزام: «وقتی روی فرم کلیک می‌شود، فرم در یک پنل جدا باز شود».
+   روی دسکتاپ کشوی کناری، روی موبایل تمام‌صفحه — چون فرم‌های این مجموعه بلندند
+   و یک modal کوچک روی موبایل عملاً غیرقابل استفاده است.
+   =========================================================================== */
+.fw-drawer__overlay {
+  position: fixed; inset: 0; z-index: var(--mr-z-modal, 1050);
+  background: rgba(16, 18, 34, .45); backdrop-filter: blur(2px);
+  opacity: 0; transition: opacity .2s ease;
+}
+.fw-drawer__overlay.is-open { opacity: 1; }
+
+.fw-drawer {
+  position: fixed; inset-block: 0; inset-inline-start: 0;
+  z-index: calc(var(--mr-z-modal, 1050) + 1);
+  width: min(860px, 100vw);
+  background: var(--mr-surface, #fff);
+  box-shadow: 0 0 48px rgba(16, 18, 34, .28);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--mr-s5);
+  transform: translateX(-100%);
+  transition: transform .22s ease;
+}
+[dir="rtl"] .fw-drawer { inset-inline-start: auto; inset-inline-end: 0; transform: translateX(100%); }
+.fw-drawer.is-open { transform: translateX(0); }
+
+body.fw-drawer-open { overflow: hidden; }
+
+.fw-drawer__loading { display: grid; gap: var(--mr-s3); }
+.fw-drawer__error { display: grid; gap: var(--mr-s3); padding: var(--mr-s5); text-align: center; }
+
+.fw-panel__head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--mr-s3); padding-bottom: var(--mr-s4);
+  border-bottom: 1px solid var(--mr-line); margin-bottom: var(--mr-s4);
+}
+.fw-panel__title { font-size: var(--mr-fs-lg); margin: 0; }
+.fw-panel__meta  { font-size: var(--mr-fs-xs); color: var(--mr-muted); margin: 4px 0 0; }
+.fw-panel__subtitle { font-size: var(--mr-fs-sm); font-weight: 600; margin: 0 0 var(--mr-s3); }
+
+.fw-panel-section { margin-bottom: var(--mr-s5); }
+.fw-panel-section__head { margin-bottom: var(--mr-s3); }
+.fw-panel-section__head .mr-card__title { font-size: var(--mr-fs-sm); }
+
+.fw-panel__score {
+  text-align: center; padding: var(--mr-s4);
+  background: var(--mr-surface-2, rgba(0, 0, 0, .03));
+  border-radius: var(--mr-radius-sm); margin-bottom: var(--mr-s4);
+}
+.fw-panel__actions {
+  position: sticky; bottom: 0; display: flex; align-items: center;
+  gap: var(--mr-s2); padding: var(--mr-s3) 0;
+  background: var(--mr-surface, #fff); border-top: 1px solid var(--mr-line);
+}
+.fw-panel__section { padding-top: var(--mr-s4); border-top: 1px solid var(--mr-line); margin-top: var(--mr-s4); }
+
+@media (max-width: 720px) {
+  .fw-drawer { width: 100vw; padding: var(--mr-s4) var(--mr-s3); }
+}
+
+/* ===========================================================================
+   زنجیره فرم‌ها (Form Chain)
+   =========================================================================== */
+.fw-chain__label { display: block; font-size: var(--mr-fs-xs); color: var(--mr-muted); margin-bottom: 4px; }
+.fw-chain__from  { margin-bottom: var(--mr-s3); font-size: var(--mr-fs-sm); }
+.fw-chain__packs { display: flex; flex-wrap: wrap; gap: var(--mr-s2); margin-bottom: var(--mr-s3); }
+.fw-chain__done ul { list-style: none; padding: 0; margin: 0 0 var(--mr-s3); }
+.fw-chain__done li {
+  display: flex; align-items: center; gap: var(--mr-s2);
+  font-size: var(--mr-fs-sm); padding: 4px 0;
+}
+
+/* نمای بسته: مراحل پشت سر هم */
+.fw-steps { display: grid; gap: var(--mr-s4); }
+.fw-step {
+  display: flex; gap: var(--mr-s4);
+  background: var(--mr-surface, #fff); border: 1px solid var(--mr-line);
+  border-radius: var(--mr-radius); padding: var(--mr-s4);
+}
+.fw-step.is-done { border-color: var(--mr-success); }
+.fw-step__no {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: var(--mr-surface-2, rgba(0, 0, 0, .05)); color: var(--mr-muted);
+}
+.fw-step.is-done .fw-step__no { background: var(--mr-success); color: #fff; }
+.fw-step__body { flex: 1 1 auto; min-width: 0; }
+.fw-step__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mr-s2); }
+.fw-step__title { font-size: var(--mr-fs-md); margin: 0; display: flex; align-items: center; gap: var(--mr-s2); }
+.fw-step__hint  { font-size: var(--mr-fs-xs); color: var(--mr-muted); margin: 4px 0 var(--mr-s3); }
+.fw-step__list  { list-style: none; padding: 0; margin: 0 0 var(--mr-s3); display: grid; gap: var(--mr-s2); }
+.fw-step__list li { display: flex; align-items: center; gap: var(--mr-s2); flex-wrap: wrap; font-size: var(--mr-fs-sm); }
+
+/* رتبه و اقدام مدیریتی */
+.fw-rank { display: flex; align-items: center; gap: var(--mr-s3); margin-bottom: var(--mr-s3); }
+.fw-rank__badge { font-size: var(--mr-fs-md); }
+.fw-rank__outcome { font-size: var(--mr-fs-sm); color: var(--mr-muted); }
+.fw-rank__meta { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--mr-s3); margin: 0; font-size: var(--mr-fs-sm); }
+.fw-rank__meta dt { color: var(--mr-muted); }
+.fw-rank__meta dd { margin: 0; }
+
+/* کارت فرم: بدنه لینک مرور + پابرگ اقدام (انتخاب پرسنل و تکمیل) */
+.form-card__link {
+  display: flex; flex-direction: column; gap: var(--mr-s2);
+  text-decoration: none; color: inherit; flex: 1;
+}
+.form-card__start {
+  display: grid; gap: var(--mr-s2);
+  padding-top: var(--mr-s3); margin-top: var(--mr-s2);
+  border-top: 1px solid var(--mr-line);
+}
+.mr-select--sm { font-size: var(--mr-fs-xs); padding-block: 6px; }
+
+/* ==================================================================
+   مرکز یکپارچه‌سازی — کارت سرویس‌های بیرونی
+   کارت‌ها شبکه‌ای می‌چینند تا وضعیت همه سرویس‌ها در یک نگاه دیده شود؛
+   هدف این صفحه «تشخیص سریع چه چیزی وصل نیست» است، نه خواندن جزئیات.
+   ================================================================== */
+.int-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+
+.int-card {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1.1rem;
+  border: 1px solid var(--mr-border, rgba(148, 163, 184, .28));
+  border-radius: var(--mr-radius, 14px);
+  background: var(--mr-surface, #fff);
+  box-shadow: var(--mr-shadow-sm, 0 1px 2px rgba(15, 23, 42, .05));
+}
+
+.int-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.int-card__title { margin: 0; font-size: 1rem; font-weight: 700; }
+
+.int-card__desc {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.7;
+  color: var(--mr-text-muted, #64748b);
+}
+
+.int-card__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .3rem .75rem;
+  margin: 0;
+  font-size: .8rem;
+}
+.int-card__facts dt { color: var(--mr-text-muted, #64748b); }
+.int-card__facts dd { margin: 0; word-break: break-word; }
+
+.int-card__form,
+.int-card__hook {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding-top: .75rem;
+  border-top: 1px dashed var(--mr-border, rgba(148, 163, 184, .28));
+}
+
+.int-card__actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* نشانی وب‌هوک طولانی است و نباید جدول را بشکند. */
+.int-hook-url {
+  display: inline-block;
+  max-width: 28rem;
+  overflow-wrap: anywhere;
+  font-size: .75rem;
+}
+
+/* وضعیت خنثی: سرویسی که هنوز تنظیم نشده نباید رنگ هشدار بگیرد —
+   «تنظیم‌نشده» یک خطا نیست، فقط هنوز نوبتش نرسیده است. */
+.mr-badge--muted {
+  background: rgba(148, 163, 184, .16);
+  color: var(--mr-text-muted, #64748b);
+}
+
+.mr-kpi-grid { display: grid; }
