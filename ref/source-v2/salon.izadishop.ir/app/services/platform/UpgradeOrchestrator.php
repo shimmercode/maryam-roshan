@@ -239,7 +239,8 @@ final class UpgradeOrchestrator
         if ($installed !== '' && version_compare($target, $installed, '<')) {
             return ['fail' => true, 'detail' => 'کاهش نسخه پشتیبانی نمی‌شود (نصب‌شده ' . $installed . ' > هدف ' . $target . ').'];
         }
-        $same = ($installed !== '' && version_compare($target, $installed, '==='));
+        // operator معتبر version_compare: '==' (نه '===' که در PHP8 TypeError می‌دهد)
+        $same = ($installed !== '' && version_compare($target, $installed, '=='));
         return [
             'detail' => $same
                 ? 'نسخه هدف ' . $target . ' هم‌سطح نسخه نصب‌شده است (اجرای مجدد برای بازبینی/ترمیم).'
@@ -492,20 +493,39 @@ final class UpgradeOrchestrator
         $db = Database::instance();
         $dbDir = dirname(__DIR__, 3) . '/database';
 
+        // ۰) جدول‌های ماژول در نصب تازه «تنبل» ساخته می‌شوند؛ پیش از مقایسه،
+        //    همه ماژول‌ها را تضمین می‌کنیم (CREATE IF NOT EXISTS + نشانگر دیسک).
+        $ensured = [];
+        $ensureFailed = [];
+        foreach (glob($dbDir . '/modules/*.sql') ?: [] as $sqlFile) {
+            $mod = basename($sqlFile, '.sql');
+            try {
+                ModuleSchema::ensure($mod);
+                $ensured[] = $mod;
+            } catch (\Throwable $e) {
+                $ensureFailed[] = $mod . ': ' . self::scrub($e->getMessage());
+            }
+        }
+
         // ۱) همه جدول‌های مورد انتظار (schema + ماژول‌ها) موجود باشند
         $expected = [];
+        $scanCreate = static function (string $file): array {
+            // کامنت‌های خط‌به‌خط حذف می‌شوند تا عبارت «CREATE TABLE IF NOT EXISTS»
+            // داخل توضیحات، جدولِ خیالی نسازد (مثلاً capture = "if").
+            $sql = preg_replace('/^\s*--.*$/m', '', (string)file_get_contents($file)) ?? '';
+            if (preg_match_all('/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([a-z0-9_]+)`?\s*\(/i', $sql, $m)) {
+                return $m[1];
+            }
+            return [];
+        };
         foreach (glob($dbDir . '/*.sql') ?: [] as $sqlFile) {
             if (str_contains(basename($sqlFile), 'rollback_') || str_contains(basename($sqlFile), 'dumps')) {
                 continue;
             }
-            if (preg_match_all('/CREATE TABLE (?:IF NOT EXISTS )?`?([a-z0-9_]+)`?/i', (string)file_get_contents($sqlFile), $m)) {
-                $expected = array_merge($expected, $m[1]);
-            }
+            $expected = array_merge($expected, $scanCreate($sqlFile));
         }
         foreach (glob($dbDir . '/modules/*.sql') ?: [] as $sqlFile) {
-            if (preg_match_all('/CREATE TABLE (?:IF NOT EXISTS )?`?([a-z0-9_]+)`?/i', (string)file_get_contents($sqlFile), $m)) {
-                $expected = array_merge($expected, $m[1]);
-            }
+            $expected = array_merge($expected, $scanCreate($sqlFile));
         }
         $expected = array_unique(array_map('strtolower', $expected));
         $existing = array_map(
@@ -539,6 +559,9 @@ final class UpgradeOrchestrator
             }
             if ($changed !== []) {
                 $parts[] = 'فایل تغییریافته پس از اعمال: ' . implode('، ', $changed);
+            }
+            if ($ensureFailed !== []) {
+                $parts[] = 'خطای تضمین ماژول: ' . implode('، ', $ensureFailed);
             }
             return ['fail' => true, 'detail' => implode(' | ', $parts), 'data' => ['missing' => $missing, 'changed' => $changed]];
         }
@@ -578,7 +601,9 @@ final class UpgradeOrchestrator
 
     private function stage_report(array $state): array
     {
-        $ok = $this->okCount($state);
+        // خودِ این مرحله هنوز OK نشده (پس از بازگشت موفق علامت می‌خورد)؛ +1
+        // تا گزارش «۱۴ از ۱۴» بگوید نه «۱۳ از ۱۴».
+        $ok = $this->okCount($state) + 1;
         $total = count(self::STAGES);
         $migrations = $state['stages'][10]['data']['applied'] ?? [];
         $backup = $state['stages'][7]['data']['file'] ?? null;

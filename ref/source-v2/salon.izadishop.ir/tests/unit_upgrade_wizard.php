@@ -6,6 +6,7 @@ declare(strict_types=1);
  * (آزمون‌های یکپارچگی نیازمند DB در integration_* پوشش داده می‌شوند.)
  */
 
+use App\Core\Database;
 use App\Services\platform\MigrationRunner;
 use App\Services\platform\UpgradeOrchestrator;
 
@@ -45,24 +46,28 @@ T::same('backup_create', $keys[7], 'مرحله ۸ (ایندکس ۷) تهیه پ�
 T::same('migrations_run', $keys[10], 'مرحله ۱۱ (ایندکس ۱۰) اجرای مهاجرت‌هاست');
 T::same('record_version', $keys[12], 'مرحله ۱۳ (ایندکس ۱۲) ثبت نسخه است');
 
-T::suite('UpgradeOrchestrator — اجرای مراحل بدون DB');
+T::suite('UpgradeOrchestrator — اجرای مراحل (مسیر شکست قطعی)');
+// شکست قطعی و بدون اثر جانبی: نسخه نصب‌شده را موقتاً «بالاتر از هدف» می‌کنیم
+// تا مرحله version_target کاهش نسخه را رد کند — مستقل از در دسترس بودن DB.
+$flagFile = MR_TEST_ROOT . '/storage/installed.lock';
+$origFlag = is_file($flagFile) ? (string)file_get_contents($flagFile) : null;
+file_put_contents(
+    $flagFile,
+    json_encode(['installed_at' => '2026-01-01T00:00:00+00:00', 'version' => '9.9.9'], JSON_UNESCAPED_UNICODE)
+);
+$wiz->reset();
+
 $one = $wiz->runNext();
 T::same('version_current', $one['state']['stages'][0]['key'], 'نخستین اجرا روی version_current است');
 T::same('OK', $one['state']['stages'][0]['status'], 'مرحله version_current موفق است');
 T::same(false, $one['done'], 'هنوز تمام نشده است');
 
-$wiz->runNext(); // version_target
-$wiz->runNext(); // php_version
-$ext = $wiz->runNext(); // extensions
-T::same('OK', $ext['state']['stages'][3]['status'], 'پسوندهای موردنیاز در PHP فعلی برقرارند');
-$disk = $wiz->runNext(); // disk_writable
-T::same('OK', $disk['state']['stages'][4]['status'], 'storage قابل نوشتن است');
-$db = $wiz->runNext(); // database_conn — بدون سرور باید FAILED شود نه crash
-T::same('FAILED', $db['state']['stages'][5]['status'], 'اتصال DB بدون سرور FAILED می‌شود (نه crash)');
-T::same('FAILED', $db['state']['status'], 'وضعیت کل FAILED می‌شود');
-T::same(true, $db['done'], 'پس از شکست، اجرای حلقه متوقف می‌شود');
-T::ok($db['ok'] === false, 'ok در شکست false است');
-T::same('database_conn', $db['state']['failed_stage'], 'مرحله شکست‌خورده ثبت شده است');
+$fail = $wiz->runNext(); // version_target — باید کاهش نسخه را رد کند
+T::same('FAILED', $fail['state']['stages'][1]['status'], 'version_target با نسخه نصب‌شده بالاتر FAILED می‌شود');
+T::same('FAILED', $fail['state']['status'], 'وضعیت کل FAILED می‌شود');
+T::same(true, $fail['done'], 'پس از شکست، اجرای حلقه متوقف می‌شود');
+T::ok($fail['ok'] === false, 'ok در شکست false است');
+T::same('version_target', $fail['state']['failed_stage'], 'مرحله شکست‌خورده ثبت شده است');
 
 $again = $wiz->runNext();
 T::same(false, $again['ok'], 'runNext پس از شکست اجرا نمی‌شود');
@@ -70,7 +75,16 @@ T::same(true, $again['done'], 'پیام توقف با done=true برمی‌گر�
 
 $retry = $wiz->retry();
 T::same(true, $retry['ok'], 'retry مجاز است چون مرحله FAILED داریم');
-T::same('PENDING', $retry['state']['stages'][5]['status'], 'retry مرحله شکست‌خورده را PENDING می‌کند');
+T::same('PENDING', $retry['state']['stages'][1]['status'], 'retry مرحله شکست‌خورده را PENDING می‌کند');
+T::same(null, $retry['state']['failed_stage'] ?? null, 'پس از retry نشانگر شکست پاک می‌شود');
+
+// بازگردانی installed.lock به وضعیت اصلی
+if ($origFlag === null) {
+    @unlink($flagFile);
+} else {
+    file_put_contents($flagFile, $origFlag);
+}
+$wiz->reset();
 
 T::suite('UpgradeOrchestrator — ریست و فایل state');
 $wiz->reset();

@@ -57,7 +57,15 @@ if ($form === null) {
 }
 
 $staffId = (int)$db->scalar("SELECT id FROM staff WHERE deleted_at IS NULL ORDER BY id LIMIT 1");
-T::ok($staffId > 0, 'حداقل یک پرسنل برای آزمون موجود است');
+if ($staffId === 0) {
+    // دیتابیس تازه ممکن است پرسنلی نداشته باشد؛ fixture خودکفا می‌سازیم.
+    $db->run(
+        "INSERT INTO staff (code, first_name, last_name, mobile, status)
+         VALUES ('T-STF-01', 'آزمون', 'پرسنل', '09120000001', 'ACTIVE')"
+    );
+    $staffId = (int)$db->scalar("SELECT id FROM staff WHERE code = 'T-STF-01' LIMIT 1");
+}
+T::ok($staffId > 0, 'حداقل یک پرسنل برای آزمون موجود است (یا fixture ساخته شد)');
 if ($staffId === 0) {
     return;
 }

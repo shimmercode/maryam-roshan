@@ -152,7 +152,16 @@ final class LegacyImportService
         $finfo = class_exists(\finfo::class) ? new \finfo(FILEINFO_MIME_TYPE) : null;
         if ($finfo !== null) {
             $mime = (string)$finfo->file((string)$file['tmp_name']);
-            $okZip = in_array($mime, ['application/zip', 'application/octet-stream', 'application/x-zip-compressed'], true);
+            // libmagic برای xlsx واقعی گاهی همان mime مشخص OOXML را برمی‌گرداند
+            // نه application/zip — باید پذیرفته شود (ساختار zip در ادامه بررسی می‌شود).
+            $okZip = in_array($mime, [
+                'application/zip',
+                'application/octet-stream',
+                'application/x-zip-compressed',
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'application/vnd.ms-excel.sheet.macroenabled.12',
+                'application/vnd.ms-excel',
+            ], true);
             $okText = str_starts_with($mime, 'text/') || in_array($mime, ['application/csv', 'text/csv', 'application/vnd.ms-excel', 'application/x-empty', 'inode/x-empty'], true);
             if (in_array($ext, ['xlsx', 'xlsm'], true) && !$okZip) {
                 $errors[] = 'محتوای فایل با پسوند ' . $ext . ' سازگار نیست (شناسایی: ' . $mime . ').';
@@ -368,7 +377,7 @@ final class LegacyImportService
         $columns = (array)($mappingCfg['columns'] ?? []);
         $resolved = (array)($mappingCfg['resolved'] ?? []);
 
-        $reader = self::openReader($batch, $skip);
+        $reader = self::openReader($batch, $skip, true);
         $processed = 0;
         $fatal = null;
         $qPath = self::quarantinePath($batch);
@@ -389,7 +398,7 @@ final class LegacyImportService
                         }
                         if ($qfh !== false && $qfh !== null) {
                             fwrite($qfh, json_encode([
-                                'seq' => $seq, 'row_no' => $skip + $processed + 1,
+                                'seq' => $seq, 'row_no' => $skip + $processed + 2, // ردیف ۱ = سرعنوان
                                 'reason' => $outcome, 'detail' => self::$lastReason,
                                 'data' => array_slice($row, 0, 24, true),
                             ], JSON_UNESCAPED_UNICODE) . "\n");
@@ -755,7 +764,7 @@ final class LegacyImportService
     }
 
     /** @return array{gen: \Closure, close: \Closure} */
-    private static function openReader(array $batch, int $skip = 0): array
+    private static function openReader(array $batch, int $skip = 0, bool $skipHeader = false): array
     {
         $path = (string)$batch['stored_path'];
         if (!is_file($path)) {
@@ -764,8 +773,11 @@ final class LegacyImportService
         $ext = (string)$batch['file_ext'];
         if (in_array($ext, ['xlsx', 'xlsm'], true)) {
             $r = new XlsxStreamingReader($path);
+            // در اجرا، $skip تعداد «ردیف داده» پردازش‌شده است؛ سرعنوان (ردیف ۱)
+            // باید جداگانه رد شود تا به‌عنوان داده خوانده نشود.
+            $offset = $skipHeader ? $skip + 1 : $skip;
             return [
-                'gen' => static fn () => $r->rows($skip),
+                'gen' => static fn () => $r->rows($offset),
                 'close' => static fn () => $r->close(),
             ];
         }
