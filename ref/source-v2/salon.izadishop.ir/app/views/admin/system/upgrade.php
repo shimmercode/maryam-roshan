@@ -154,9 +154,10 @@ $csrf = Csrf::token();
         try {
             while (true) {
                 const body = await post(RUN_URL);
-                const st = body.state;
+                const payload = body.data || {};
+                const st = payload.state;
                 render(st);
-                if (body.done || !st || st.status === 'COMPLETED' || st.status === 'FAILED') break;
+                if (payload.done || !st || st.status === 'COMPLETED' || st.status === 'FAILED') break;
                 await new Promise(r => setTimeout(r, 250));
             }
         } catch (e) {

@@ -81,8 +81,22 @@ final class UpgradeOrchestrator
     public function reset(): array
     {
         $old = $this->state();
-        if (!empty($old['run_id']) && ($old['status'] ?? '') === 'RUNNING') {
-            return ['ok' => false, 'message' => 'اجرای جاری ابتدا باید تمام یا متوقف شود.', 'state' => $old];
+        // وضعیت RUNNING بین چانک‌ها هم حفظ می‌شود؛ معیار مسدودیت فقط قفل
+        // واقعی همزمانی است (همان چیزی که runNext هم نگه می‌دارد).
+        $busy = false;
+        $fh = @fopen($this->lockFile, 'c');
+        if ($fh !== false) {
+            if (!flock($fh, LOCK_EX | LOCK_NB)) {
+                $age = @filemtime($this->lockFile);
+                if ($age === false || (time() - $age) <= self::LOCK_STALE_SECONDS) {
+                    $busy = true;
+                }
+            }
+            @flock($fh, LOCK_UN);
+            @fclose($fh);
+        }
+        if ($busy) {
+            return ['ok' => false, 'message' => 'اجرای دیگری هم‌اکنون در جریان است؛ چند لحظه بعد دوباره تلاش کنید.', 'state' => $old];
         }
         if (is_file($this->stateFile)) {
             @copy($this->stateFile, $this->stateFile . '.prev');

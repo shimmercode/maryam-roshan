@@ -210,8 +210,9 @@ $csrf = Csrf::token();
         fd.append('file', f);
         try {
             const body = await post(U.upload, fd, true);
-            applyPreview(body.preview);
-            if (body.message) log(body.message);
+            const up = body.data || {};
+            applyPreview(up.preview);
+            if (up.message) log(up.message);
         } catch (e) {
             box.textContent = e.message;
             box.style.color = '#a12c2c';
@@ -292,7 +293,8 @@ $csrf = Csrf::token();
         try {
             while (true) {
                 const body = await post(U.run, { batch_id: batchId });
-                const pr = body.progress || {};
+                const payload = body.data || {};
+                const pr = payload.progress || {};
                 $('li-fill').style.width = (pr.percent || 0) + '%';
                 $('li-percent').textContent = faNum(pr.percent || 0) + '٪';
                 $('li-status').textContent = STATE_TEXT[pr.status] || pr.status;
@@ -302,7 +304,7 @@ $csrf = Csrf::token();
                     ' — نامعتبر ' + faNum(pr.counts && pr.counts.invalid || 0) +
                     ' — قرنطینه ' + faNum(pr.counts && pr.counts.quarantined || 0) +
                     ' — خطا ' + faNum(pr.counts && pr.counts.error || 0);
-                if (body.done) {
+                if (payload.done) {
                     log('پایان ورود اطلاعات — وضعیت: ' + (STATE_TEXT[pr.status] || pr.status));
                     if (pr.error_summary) log('خطا: ' + pr.error_summary);
                     $('li-status').textContent = STATE_TEXT[pr.status] || pr.status;

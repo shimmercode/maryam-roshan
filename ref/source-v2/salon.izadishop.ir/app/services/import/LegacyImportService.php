@@ -69,7 +69,7 @@ final class LegacyImportService
                 'total'           => ['label' => 'مبلغ کل', 'required' => true, 'syn' => ['total', 'مبلغ کل', 'مبلغ نهایی', 'مبلغ', 'جمع کل', 'amount']],
                 'paid_amount'     => ['label' => 'پرداخت‌شده', 'required' => false, 'syn' => ['paid', 'پرداخت', 'پرداخت‌شده', 'مبلغ پرداختی']],
                 'payment_status'  => ['label' => 'وضعیت پرداخت', 'required' => false, 'syn' => ['status', 'وضعیت', 'وضعیت پرداخت']],
-                'payment_method'  => ['label' => 'روش پرداخت', 'required' => false, 'syn' => ['method', 'روش پرداخت', 'نوع پرداخت', 'کارت']],
+                'payment_method'  => ['label' => 'روش پرداخت', 'required' => false, 'syn' => ['method', 'روش پرداخت', 'نوع پرداخت', 'پرداخت اینترنتی', 'آنلاین', 'online', 'درگاه', 'کارت']],
                 'notes'           => ['label' => 'یادداشت', 'required' => false, 'syn' => ['notes', 'یادداشت', 'توضیح']],
             ],
         ],
@@ -127,10 +127,6 @@ final class LegacyImportService
             $errors[] = 'نوع ورودی نامعتبر است.';
             return $errors;
         }
-        if (!isset($file['tmp_name']) || !is_uploaded_file((string)$file['tmp_name'])) {
-            $errors[] = 'فایل بارگذاری‌شده معتبر نیست.';
-            return $errors;
-        }
         $size = (int)($file['size'] ?? 0);
         if ($size <= 0) {
             $errors[] = 'فایل خالی است.';
@@ -177,6 +173,10 @@ final class LegacyImportService
                     $errors[] = 'ساختار داخلی فایل اکسل (workbook/sheet) پیدا نشد.';
                 }
             }
+        }
+        // اعتبارسنجی واقعی آپلود (پس از بررسی‌های محتوایی تا پیام‌ها کامل شوند)
+        if ($errors === [] && (!isset($file['tmp_name']) || !is_uploaded_file((string)$file['tmp_name']))) {
+            $errors[] = 'فایل بارگذاری‌شده معتبر نیست.';
         }
         // پیش‌شرط دیتابیس: شعبه (برای فاکتور لازم است)
         if ($errors === [] && $inputType === 'TRANSACTIONS') {
@@ -899,7 +899,9 @@ final class LegacyImportService
                 }
                 foreach ($def['syn'] as $syn) {
                     $ns = self::normalizeHeader($syn);
-                    if ($ns !== '' && (str_contains($nh, $ns) || str_contains($ns, $nh))) {
+                    // فقط وقتی هدر شامل مترادف باشد (نه برعکس)؛ وگرنه هدر کوتاه
+                    // مثل «نام» به مترادف بلند «نام خانوادگی» می‌چسبد.
+                    if ($ns !== '' && str_contains($nh, $ns)) {
                         $map[$key] = $i;
                         continue 3;
                     }
@@ -931,7 +933,10 @@ final class LegacyImportService
 
     private static function normalizeMobile(string $v): string
     {
-        $v = self::faDigits(preg_replace('/[^\d+]/', '', $v) ?? '');
+        // ابتدا ارقام فارسی/عربی → لاتین، سپس حذف نویسه‌های غیرdigit
+        // (ترتیب مهم است: preg_replace بدون /u ارقام فارسی را نگه نمی‌دارد)
+        $v = self::faDigits($v);
+        $v = preg_replace('/[^\d+]/', '', $v) ?? '';
         $v = ltrim($v, '+');
         if (str_starts_with($v, '98')) {
             $v = '0' . substr($v, 2);
@@ -986,7 +991,7 @@ final class LegacyImportService
         $map = [
             'نقد' => 'CASH', 'نقدی' => 'CASH', 'cash' => 'CASH',
             'کارت' => 'CARD', 'کارت به کارت' => 'CARD', 'card' => 'CARD', 'اعتباری' => 'CARD',
-            'درگاه' => 'GATEWAY', 'اینترنتی' => 'GATEWAY', 'online' => 'GATEWAY', 'gateway' => 'GATEWAY',
+            'درگاه' => 'GATEWAY', 'اینترنتی' => 'GATEWAY', 'آنلاین' => 'GATEWAY', 'online' => 'GATEWAY', 'gateway' => 'GATEWAY',
             'انتقال' => 'TRANSFER', 'حواله' => 'TRANSFER', 'transfer' => 'TRANSFER',
             'چک' => 'CHEQUE', 'cheque' => 'CHEQUE',
             'کیف پول' => 'WALLET', 'wallet' => 'WALLET',
