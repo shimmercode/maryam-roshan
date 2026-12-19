@@ -1,0 +1,72 @@
+{
+  "product": "Maryam Roshan Salon Management System — Full Release",
+  "identity": { "en": "Maryam Roshan", "fa": "مریم روشن" },
+  "version": "0.3.0",
+  "release_date": "2026-12-10",
+  "release_date_jalali": "1405/09/19",
+  "artifact": {
+    "file": "MaryamRoshan-Full-Release-0.3.0.zip",
+    "size_bytes": 2106528,
+    "sha256": "9f64379dbf1b23fb196065dbf2e2d8d46e46acb488295882d537606d69199706",
+    "entries": 411,
+    "zip_test": "OK",
+    "path": "/home/user/maryam-roshan/MaryamRoshan-Full-Release-0.3.0.zip",
+    "download_url": "https://github.com/shimmercode/maryam-roshan/raw/arena/0bb4a5cc-maryam-roshan/MaryamRoshan-Full-Release-0.3.0.zip",
+    "release_tag_url": "https://github.com/shimmercode/maryam-roshan/releases/tag/v0.3.0",
+    "sha_verified_before_publish": true
+  },
+  "source": {
+    "source_a": "ref/source-v2/salon.izadishop.ir/",
+    "mirror_zip": "google_drive/salon.izadishop.ir_2.zip",
+    "mirror_sha256": "fe966110471024e4729be6c478fb0d77c2b9ba2a15179a7db1cdc96863c3e547",
+    "git_branch": "arena/0bb4a5cc-maryam-roshan",
+    "git_head": "04771c9",
+    "checkpoints": ["a599e35", "c8f6356", "12c6b61", "e0b3acc", "6eb078b", "e5631f2", "04771c9"]
+  },
+  "toolchain": {
+    "php": "8.2.28 (built from official source, exts: pdo_mysql mbstring json fileinfo openssl zip xml xmlreader libxml — GD NOT required)",
+    "mariadb": "10.11.21 (built from source; used only for test environment)"
+  },
+  "verification": {
+    "reextract_lint": { "status": "PASS", "files": 323, "failures": 0, "note": "all PHP in extracted ZIP" },
+    "source_lint": { "status": "PASS", "files": 338, "failures": 0, "note": "app+config+routes+public+database+tools+cron+tests" },
+    "secret_scan": { "status": "PASS", "note": "no .env, installed.lock, *.log, *.key, *.pem, database/dumps in ZIP; content patterns (private keys, DB_PASSWORD=, mysql://user:pass@) clean" },
+    "forbidden_content": { "status": "PASS", "note": "build forbidden_scan=CLEAN; tests/, tools/, mrp/, .git/ absent" },
+    "version_consistency": { "status": "PASS", "config": "0.3.0", "changelog": "0.3.0", "installed_lock_in_zip": false },
+    "identity_in_files": { "status": "PASS", "note": "Maryam Roshan / مریم روشن present in README + CHANGELOG + all reports + this manifest" },
+    "route_audit": { "status": "PASS", "routes": 340, "missing": 0, "admin_no_auth": 0, "admin_post_no_csrf": 0, "coming_soon": 0 },
+    "test_suite": { "status": "PASS", "suites": 51, "checks": 425, "passed": 425, "failed": 0, "environment": "fresh independent test DB maryam_wizard_test" },
+    "fresh_install_e2e": { "status": "PASS", "note": "install wizard steps 302/302/200, installed.lock 0.3.0, login success, /admin /admin/system/upgrade /admin/import/legacy /admin/settings /admin/integrations all 200" },
+    "upgrade_wizard_e2e": { "status": "PASS", "note": "14/14 stages COMPLETED 100%, backup backup-20261219-151455.sql validated, migrations 4/4 applied, integrity 155 tables, record_version OK, final_report 14/14" },
+    "import_wizard_e2e": { "status": "PASS", "note": "upload→auto_map(mobile:0,first_name:1)→confirm→run COMPLETED; imported=2 invalid=0; file-SHA dedup DUPLICATE_FILE reject; logical dedup duplicate rows without overwrite; header row skipped; quarantine mechanism present" },
+    "extracted_zip_smoke": { "status": "PASS", "note": "login page/post 200, admin 200, upgrade 200, import 200, integrations 200, /install locked 403" },
+    "real_world_xlsx_e2e": { "status": "BLOCKED", "note": "original real-world XLSX inputs lost in sandbox reset; synthetic fixtures used everywhere; real-file test cannot be executed" },
+    "cpanel_production_deploy": { "status": "NOT TESTED", "note": "no cPanel/production environment available; production is off-limits by standing rule" },
+    "production_migration": { "status": "NOT TESTED", "note": "forbidden during packaging (Master Rule 11); no production DB touched" },
+    "login_rate_limiting": { "status": "NOT TESTED", "note": "not exercised in this cycle" }
+  },
+  "master_rule_11": {
+    "approval": "WITHHELD for production",
+    "tested_preupgrade_backup": "test-environment backup created and validated by wizard backup_validate (159,125 bytes, >=130 CREATE TABLE sampled) — PASS in test env",
+    "production_207_table_show_create_export": "NOT OBTAINED — production off-limits",
+    "production_migration_or_import_performed": false
+  },
+  "exclusions": [
+    ".env (keeps .env.example)", "installed.lock", "credentials (.key/.pem/.p12/.pfx)",
+    "database/dumps/", "storage/{logs,cache,backups,documents,imports,sessions}",
+    "tests/", "tools/", "mrp/ (duplicate source)", ".git/", "public/uploads/* (keeps index.html)"
+  ],
+  "reports": [
+    "RELEASE-0.3.0-BUILD-REPORT.md",
+    "RELEASE-0.3.0-MODULE-AUDIT.md",
+    "RELEASE-0.3.0-SECURITY-AUDIT.md",
+    "RELEASE-0.3.0-TEST-REPORT.md",
+    "RELEASE-0.3.0-DEPLOY-NOTES.md"
+  ],
+  "environment_notes": {
+    "google_drive": "OFF during this session — not used",
+    "sandbox_clock": "runtime artifacts (backups, logs) carry sandbox timestamps 2026-12-19 UTC; release date per session context is 2026-12-10 (1405/09/19)"
+  },
+  "generated_by": "Arena Agent build pipeline (build_release.py + verification battery)",
+  "generated_at": "2026-12-10"
+}
