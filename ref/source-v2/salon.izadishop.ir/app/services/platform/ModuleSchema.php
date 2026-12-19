@@ -94,6 +94,13 @@ final class ModuleSchema
             return;
         }
 
+        // سازگاری با نصب‌های قدیمی: اگر جدول integrations با طرح قدیمی
+        // (name/provider — بدون ستون code) ساخته شده، با حفظ کامل داده‌ها
+        // کنار برود تا CREATE/seed طرح جدید اجرا شود. (audit مرحله ۵)
+        if ($module === 'integrations') {
+            self::retireLegacyIntegrations();
+        }
+
         try {
             $pdo = Database::instance()->pdo();
             foreach (self::statements((string)file_get_contents($file)) as $sql) {
@@ -108,6 +115,38 @@ final class ModuleSchema
                 'module'  => $module,
                 'message' => $e->getMessage(),
             ]);
+        }
+    }
+
+    /**
+     * جدول integrations با طرح قدیمی (name/provider/type) را — در صورت وجود
+     * و نبود ستون code — با نام جدیدی کنار می‌گذارد (RENAME = بدون حذف داده).
+     * طرح قدیمی با هیچ‌کدی از برنامه خواندنی نبود، اما داده‌های احتمالی آن
+     * نگه داشته می‌شود تا مدیر بتواند در صورت نیاز مهاجرت دستی کند.
+     */
+    private static function retireLegacyIntegrations(): void
+    {
+        try {
+            $db = Database::instance();
+            $exists = (int)$db->scalar(
+                "SELECT COUNT(*) FROM information_schema.TABLES
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'integrations'"
+            );
+            if ($exists === 0) {
+                return;
+            }
+            $hasCode = (int)$db->scalar(
+                "SELECT COUNT(*) FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'integrations' AND COLUMN_NAME = 'code'"
+            );
+            if ($hasCode > 0) {
+                return; // طرح جدید — کاری لازم نیست
+            }
+            $backup = 'integrations_legacy_' . date('YmdHis');
+            $db->run('RENAME TABLE `integrations` TO `' . $backup . '`');
+            Logger::warning('Legacy integrations table set aside', ['renamed_to' => $backup]);
+        } catch (\Throwable $e) {
+            Logger::error('Legacy integrations retire failed', ['message' => $e->getMessage()]);
         }
     }
 

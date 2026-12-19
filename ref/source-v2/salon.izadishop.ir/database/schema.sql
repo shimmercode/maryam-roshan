@@ -1814,16 +1814,32 @@ CREATE TABLE IF NOT EXISTS documents (
   CONSTRAINT fk_documents_user FOREIGN KEY (uploaded_by) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- طرح «integrations» باید با کد برنامه (IntegrationService: code/category/sort_order)
+-- و database/modules/integrations.sql یکسان باشد؛ طرح قدیمی name/provider با
+-- کد برنامه ناسازگار بود (audit مرحله۵ — باگ نصب تازه).
 CREATE TABLE IF NOT EXISTS integrations (
-  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  name        VARCHAR(80) NOT NULL,
-  provider    VARCHAR(60) NOT NULL,
-  type        ENUM('SMS','EMAIL','PAYMENT','CALENDAR','OTHER') NOT NULL DEFAULT 'OTHER',
-  config      JSON NULL,
-  status      ENUM('ACTIVE','INACTIVE') NOT NULL DEFAULT 'INACTIVE',
-  last_used_at DATETIME NULL,
+  id            INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  code          VARCHAR(60)   NOT NULL,
+  category      ENUM('TELEPHONY','SMS','AI','PAYMENT','MESSAGING','CALENDAR','STORAGE','ANALYTICS','OTHER')
+                              NOT NULL DEFAULT 'OTHER',
+  title         VARCHAR(160)  NOT NULL,
+  description   VARCHAR(600)  NULL,
+  provider      VARCHAR(80)   NULL,
+  base_url      VARCHAR(255)  NULL,
+  secret_env    VARCHAR(80)   NULL,
+  config_json   LONGTEXT      NULL,
+  status        ENUM('NOT_CONFIGURED','CONFIGURED','ACTIVE','ERROR','DISABLED')
+                              NOT NULL DEFAULT 'NOT_CONFIGURED',
+  is_enabled    TINYINT(1)    NOT NULL DEFAULT 0,
+  last_check_at DATETIME      NULL,
+  last_error    VARCHAR(600)  NULL,
+  sort_order    SMALLINT      NOT NULL DEFAULT 100,
+  updated_by    INT UNSIGNED  NULL,
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uq_integ_name (name)
+  UNIQUE KEY uq_integration_code (code),
+  KEY idx_int_category (category, is_enabled)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS integration_logs (
