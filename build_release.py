@@ -66,8 +66,9 @@ def should_drop(rel: str) -> bool:
         return True
     if name.endswith(DROP_SUFFIXES):
         return True
-    # پوشه‌های توسعه/تکراری در هر عمق (به‌جز ریشه‌های مجاز)
-    for i, p in enumerate(parts[:-1]):
+    # پوشه‌های توسعه/تکراری در هر عمق — نام خودِ مسیر آخر هم شمرده می‌شود
+    # تا خودِ دایرکتوری (mrp/tests/tools در ریشه) نیز حذف شود و خالی نماند.
+    for p in parts:
         if p in DROP_DIRS:
             return True
     # مسیرهای حذفی
@@ -113,6 +114,9 @@ def forbidden_scan(stage: Path) -> list[str]:
             bad.append(rel)
         if rel.startswith(("storage/logs/", "storage/cache/", "storage/backups/", "storage/documents/",
                            "storage/imports/", "database/dumps/", "public/uploads/")):
+            # استثنا: skeleton محافظ که خِیلِ build می‌سازد (دسترسی وب ممنوع)
+            if name in ("index.html", ".htaccess") and p.stat().st_size < 4096:
+                continue
             bad.append(rel)
         if name.endswith(".sql") and rel.startswith("storage/"):
             bad.append(rel)
