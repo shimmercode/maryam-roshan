@@ -298,7 +298,10 @@ final class LegacyImportService
         // اعتبارسنجی نقشه: فیلدهای الزامی باید ستون داشته باشند
         $missing = [];
         foreach ($fields as $key => $def) {
-            if ($def['required'] && empty($mapping[$key])) {
+            // توجه: empty(0) در PHP درست است — ستون ایندکس 0 (ستون نخست)
+            // نباید «نگاشت‌نشده» تلقی شود؛ فقط نبودِ کلید یا مقدار خالی رد می‌شود.
+            $mapped = array_key_exists($key, $mapping) && $mapping[$key] !== '' && $mapping[$key] !== null;
+            if ($def['required'] && !$mapped) {
                 $missing[] = $def['label'];
             }
         }

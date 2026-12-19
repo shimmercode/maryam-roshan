@@ -19,7 +19,7 @@ final class LegacyImportController extends BaseController
 {
     public function index(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $db = \App\Core\Database::instance();
         $batches = $db->select(
             'SELECT id, batch_key, input_type, original_filename, file_size, file_sha256,
@@ -49,7 +49,7 @@ final class LegacyImportController extends BaseController
     /** بارگذاری فایل + ساخت/اتصال دسته */
     public function upload(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $inputType = (string)$request->input('input_type', '');
         $file = $request->file('file');
         if ($file === null || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
@@ -76,7 +76,7 @@ final class LegacyImportController extends BaseController
     /** پیش‌نمایش تازه (مثلاً پس از رفرش) */
     public function preview(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $id = (int)$request->input('batch_id', 0);
         try {
             return Response::success(['preview' => LegacyImportService::preview($id)]);
@@ -88,7 +88,7 @@ final class LegacyImportController extends BaseController
     /** تأیید صریح مدیر + ثبت نقشه */
     public function confirm(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $id = (int)$request->input('batch_id', 0);
         $mapping = $request->input('mapping', []);
         if (!is_array($mapping)) {
@@ -118,7 +118,7 @@ final class LegacyImportController extends BaseController
     /** یک چانک اجرا — کلاینت تا اتمام تکرار می‌کند */
     public function run(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $id = (int)$request->input('batch_id', 0);
         try {
             $res = LegacyImportService::runChunk($id);
@@ -133,7 +133,7 @@ final class LegacyImportController extends BaseController
 
     public function status(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $id = (int)$request->input('batch_id', 0);
         try {
             return Response::success(LegacyImportService::status($id));
@@ -144,7 +144,7 @@ final class LegacyImportController extends BaseController
 
     public function cancel(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $id = (int)$request->input('batch_id', 0);
         try {
             $res = LegacyImportService::cancel($id);
@@ -160,7 +160,7 @@ final class LegacyImportController extends BaseController
     /** دانلود فایل قرنطینه (فایل خصوصی، فقط با perm) */
     public function quarantine(Request $request): Response
     {
-        $this->authorize('import.manage');
+        $this->authorize('settings.manage');
         $id = (int)$request->input('batch_id', 0);
         $db = \App\Core\Database::instance();
         $batch = $db->selectOne('SELECT batch_key, quarantine_path FROM legacy_import_batches WHERE id = :i', ['i' => $id]);
