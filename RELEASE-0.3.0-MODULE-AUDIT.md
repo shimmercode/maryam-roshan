@@ -1,7 +1,7 @@
 # Maryam Roshan — Module-by-Module Audit (v0.3.0)
 
 **Identity:** Maryam Roshan / مریم روشن
-**Artifact:** `MaryamRoshan-Full-Release-0.3.0.zip` · SHA-256 `9f64379d…199706`
+**Artifact:** `MaryamRoshan-Full-Release-0.3.0.zip` · SHA-256 `9f64379dbf1b23fb196065dbf2e2d8d46e46acb488295882d537606d69199706`
 **Scope:** SOURCE A = `ref/source-v2/salon.izadishop.ir/` · Test DB `maryam_wizard_test` (155 tables)
 
 Status legend: PASS / FAIL / BLOCKED / NOT TESTED
