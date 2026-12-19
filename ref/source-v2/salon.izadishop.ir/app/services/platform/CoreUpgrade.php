@@ -56,7 +56,11 @@ final class CoreUpgrade
             Logger::error('Core upgrade failed', ['message' => $e->getMessage()]);
         }
 
-        self::applyUpgradeFile('0.1.6_ai_openrouter');
+        // همه فایل‌های ارتقا (به‌ترتیب نسخه) یک‌بار و با نشانگر دیسکی اجرا می‌شوند؛
+        // فایل‌های idempotent جدید (مثل 0.3.0_wizards) خودبه‌خود سر جایشان می‌آیند.
+        foreach (array_keys(MigrationRunner::upgradeFiles(dirname(__DIR__, 3) . '/database')) as $name) {
+            self::applyUpgradeFile($name);
+        }
     }
 
     /**

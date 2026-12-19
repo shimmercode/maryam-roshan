@@ -475,7 +475,7 @@ final class InstallerService
     }
 
     /** Minimal Jalali → Gregorian conversion for seed birth dates (no external dependency). */
-    private function jalaliToGregorian(string $jalali): string
+    public static function jalaliToGregorian(string $jalali): string
     {
         [$jy, $jm, $jd] = array_map('intval', explode('/', $jalali));
         $jy += 1595;

@@ -78,8 +78,6 @@ $router->group([
     $r->get('/', 'Admin\DashboardController@index');
     $r->get('/dashboard/charts', 'Admin\DashboardController@charts');
 
-    /* Honest "coming soon" placeholder for menu items with no backend yet. */
-    $r->get('/soon/{slug}', 'Admin\ComingSoonController@show');
 
     /* Customers */
     $r->get('/customers', 'Admin\CustomerController@index');

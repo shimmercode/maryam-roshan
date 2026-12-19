@@ -15,7 +15,7 @@ $categories = array_values(array_unique(array_filter(array_column($items, 'categ
 <section class="section">
     <div class="site-container">
         <?php if ($items === []): ?>
-            <?= component('empty', ['icon' => '🖼', 'title' => 'گالری هنوز خالی است', 'text' => 'به‌زودی نمونه‌کارها منتشر می‌شود.']) ?>
+            <?= component('empty', ['icon' => '🖼', 'title' => 'گالری هنوز خالی است', 'text' => 'هنوز نمونه‌کاری ثبت نشده است؛ پس از انتشار توسط مدیریت، اینجا نمایش داده می‌شود.']) ?>
         <?php else: ?>
             <?php if ($categories !== []): ?>
                 <div class="flex gap-2 flex-wrap mb-5" data-gallery-filters>

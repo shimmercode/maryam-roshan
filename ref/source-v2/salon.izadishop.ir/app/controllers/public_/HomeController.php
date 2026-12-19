@@ -197,6 +197,6 @@ final class HomeController extends BaseController
         if ($request->wantsJson()) {
             return $this->json(['sent' => true]);
         }
-        return $this->back('success', 'پیام شما ثبت شد. به‌زودی با شما تماس می‌گیریم.');
+        return $this->back('success', 'پیام شما ثبت شد. در اولین فرصت با شما تماس می‌گیریم.');
     }
 }

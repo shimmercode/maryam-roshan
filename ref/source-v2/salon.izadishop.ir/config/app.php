@@ -12,7 +12,7 @@ return [
     'url'         => rtrim((string)Env::get('APP_URL', ''), '/'),
     'base_path'   => Env::get('APP_BASE_PATH', ''),
     'key'         => Env::get('APP_KEY', ''),
-    'version'     => '0.2.1',
+    'version'     => '0.3.0',
     'timezone'    => Env::get('APP_TIMEZONE', 'Asia/Tehran'),
     'locale'      => 'fa',
     'direction'   => 'rtl',

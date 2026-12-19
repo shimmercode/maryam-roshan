@@ -7,9 +7,7 @@
  *   - a REAL route in this app (verified against routes/web.php)
  *   - an external link (وب‌سایت عمومی → the salon's real separate website)
  *   - a portal link into the real customer/staff portal of this same app
- *   - a "/admin/soon/{slug}" honest placeholder for menu items that name a
- *     real product concept with no backend behind it yet (see
- *     Admin\ComingSoonController) — never a page with fabricated data.
+ * Every item points at a real, working route.
  *
  * Items are additionally filtered by permission so no item a role cannot
  * use is ever shown, same as before this rebuild.
@@ -124,6 +122,8 @@ $groups = [
             ['/admin/documents',          'آیین‌نامه و اسناد', 'bi-folder2-open', 'settings.manage', null],
             ['/admin/templates',          'قالب پیام‌ها',    'bi-file-earmark-richtext', 'marketing.view', null],
             ['/admin/settings/backups',   'پشتیبان‌گیری',    'bi-cloud-arrow-down', 'settings.manage', null],
+            ['/admin/system/upgrade',     'جادوگر ارتقا',    'bi-arrow-up-circle', 'settings.manage', null],
+            ['/admin/import/legacy',      'ورود اطلاعات اکسل', 'bi-file-earmark-spreadsheet', 'settings.manage', null],
             ['/admin/settings/branches',  'چندشعبه‌ای',      'bi-diagram-3-fill', 'settings.manage', null],
             ['/admin/branches-overview',  'نمای چندشعبه',    'bi-building', 'settings.manage', null],
             ['https://maryamroshan.com',  'وب‌سایت عمومی',   'bi-globe2', null, 'external'],
@@ -223,7 +223,7 @@ $badgeValue = static function (?string $key) use ($unreadCount, $sidebarBadges):
                         $isPortal   = $badgeKind === 'portal';
                         $active     = !$isExternal && ($href === '/admin' ? $currentPath === '/admin' : str_starts_with($currentPath, $href));
                         $target     = $isExternal || $isPortal ? ' target="_blank" rel="noopener"' : '';
-                        $count      = $badgeKind === 'soon' ? null : $badgeValue($badgeKind);
+                        $count      = $badgeValue($badgeKind);
                         if ($href === '/admin/notifications') {
                             $count = $unreadCount > 0 ? min($unreadCount, 99) : null;
                         }
@@ -232,9 +232,7 @@ $badgeValue = static function (?string $key) use ($unreadCount, $sidebarBadges):
                            <?= $active ? 'aria-current="page"' : '' ?>>
                             <i class="bi <?= e($icon) ?>" aria-hidden="true"></i>
                             <span><?= e($label) ?></span>
-                            <?php if ($badgeKind === 'soon'): ?>
-                                <span class="nb soon">به‌زودی</span>
-                            <?php elseif ($count !== null && $count > 0): ?>
+                            <?php if ($count !== null && $count > 0): ?>
                                 <span class="nb <?= $href === '/admin/invoices' ? 'dg' : '' ?>"><?= fa($count) ?></span>
                             <?php endif; ?>
                         </a>
