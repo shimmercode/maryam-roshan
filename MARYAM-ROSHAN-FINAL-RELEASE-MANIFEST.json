@@ -1,0 +1,77 @@
+{
+  "product": "Maryam Roshan",
+  "version": "0.3.0",
+  "tag": "v0.3.0",
+  "branch": "arena/0bb4a5cc-maryam-roshan",
+  "generated_utc": "2026-12-24",
+  "artifact": {
+    "file": "MaryamRoshan-Full-Release-0.3.0.zip",
+    "sha256": "3f066a4865f354b7ef3b46cd9f0f5e67ed5e55f83c1fdd7d4391934646c87f99",
+    "size_bytes": 2106538,
+    "entries": 411,
+    "zip_integrity": "unzip -t: No errors detected",
+    "forbidden_scan": "CLEAN",
+    "raw_link": "https://github.com/shimmercode/maryam-roshan/raw/arena/0bb4a5cc-maryam-roshan/MaryamRoshan-Full-Release-0.3.0.zip",
+    "fix_markers_in_zip": [
+      "public/.htaccess: upload_max_filesize 32M / post_max_size 40M",
+      "public/assets/css/mockup.css: .sb min-width:0 chain"
+    ]
+  },
+  "qa_findings": {
+    "bugs_found": 2,
+    "bugs_fixed_retested": 2,
+    "open_shipping_bugs": 0,
+    "bug_ids": [
+      "BUG-001 (MEDIUM, .htaccess 6M/8M vs 32MB import cap)",
+      "BUG-002 (LOW, 360px topbar overflow)"
+    ],
+    "note": "fixes were baked in, ZIP rebuilt, and the ENTIRE battery re-run on this SHA"
+  },
+  "test_results": {
+    "phase0_artifact": "PASS",
+    "install_e2e": "14/14",
+    "import_core": "15/15",
+    "import_extended": "11/11 (26 total scenarios)",
+    "upgrade_scenarios": "20/20 (incl. controlled failure injection)",
+    "suites": "425/425 across 51 suites",
+    "static_analysis": "4/4 (lint 337 files 0 errors; forbidden 0; placeholders 0; ZIP leakage 0)",
+    "module_smoke": "123/123 routes",
+    "module_depth": "32/32 (30 content-verified pages + 2 DB write cycles)",
+    "security_payloads": "10/10 (prior audit findings 20/20 incl. rate-limit now TESTED)",
+    "performance": "6/6 vs pre-declared thresholds",
+    "ui_real_browser": "28/28 at 360/390/430/768/1366/1440 + 24 screenshots",
+    "uat": "19/19 (15-step salon E2E + failure scenario)",
+    "regression_9_fixes": "15/15 dedicated checks"
+  },
+  "traceability": {
+    "changelog_0.3.0_requests": "18/18 PASS",
+    "compliance_requirements": "86 PASS + 1 NOT APPLICABLE of 87",
+    "prior_report_asks": "5 PASS + 1 BLOCKED of 6 applicable"
+  },
+  "release_criteria": "15/15 MET (see MARYAM-ROSHAN-FULL-QA-REPORT.md section 4)",
+  "blocked": [
+    "BLK-001 real client XLSX E2E (google_drive OFF; synthetic fixtures used, not real-file approval)",
+    "BLK-002 cPanel/production deployment",
+    "BLK-003 live SMS carrier delivery (no provider credentials)"
+  ],
+  "not_tested": [
+    "NT-001 production PHP upload ini actually raised on real host (belongs to BLK-002 scope)"
+  ],
+  "not_applicable": [
+    "VIRACRM RC2-* + CPANEL-PRODUCTION-DEPLOYMENT-REPORT (different product, Builder B)",
+    "Native/PWA app build",
+    "Live/production DB testing (forbidden)"
+  ],
+  "deliverables": [
+    "MARYAM-ROSHAN-FULL-QA-REPORT.md",
+    "MARYAM-ROSHAN-CLIENT-ACCEPTANCE-MATRIX.md",
+    "MARYAM-ROSHAN-MODULE-TEST-MATRIX.md",
+    "MARYAM-ROSHAN-SECURITY-REPORT.md",
+    "MARYAM-ROSHAN-REGRESSION-REPORT.md",
+    "MARYAM-ROSHAN-BUG-REGISTER.md",
+    "MARYAM-ROSHAN-UAT-EVIDENCE/",
+    "MARYAM-ROSHAN-FINAL-RELEASE-MANIFEST.json"
+  ],
+  "evidence_root": "/home/user/qa/evidence/",
+  "environment": "PHP 8.2.28 (source-built, --with-zip) + MariaDB 10.11.21 (utf8mb4_persian_ci) on Linux sandbox (2 cores); disposable DB maryam_wizard_test only"
+}

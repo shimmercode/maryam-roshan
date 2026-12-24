@@ -1,0 +1,28 @@
+PASS: login
+PASS: csrf token obtained
+== upload customers-valid.xlsx ==
+PASS: upload accepted
+PASS: batch_id=1
+== preview shape ==
+PASS: total_rows=2
+PASS: auto_map present
+== confirm mapping (field->col; col0 must count as mapped) ==
+PASS: confirm accepted (empty(0) regression)
+== run chunks until done ==
+chunks=1 imported=2 invalid=0
+PASS: imported=2
+PASS: invalid=0
+== DB rows really written ==
+PASS: customers rows=2 in DB
+== re-upload same file -> DUPLICATE_FILE ==
+PASS: DUPLICATE_FILE on re-upload
+== mixed fixture: invalid row quarantined, original data untouched ==
+mixed: imported=1 invalid=1
+PASS: mixed imported=1
+PASS: mixed invalid=1 (quarantine)
+== batches completed ==
+PASS: batches COMPLETED=2
+== no overwrite: original customer name unchanged ==
+PASS: original name intact (سارا)
+----------------------------------------
+RESULT: PASS=15 FAIL=0

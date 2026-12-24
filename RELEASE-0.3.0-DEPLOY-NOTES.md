@@ -2,7 +2,7 @@
 
 **Identity:** Maryam Roshan / مریم روشن
 **Artifact:** `MaryamRoshan-Full-Release-0.3.0.zip`
-**SHA-256:** `9f64379dbf1b23fb196065dbf2e2d8d46e46acb488295882d537606d69199706` (2,106,528 bytes)
+**SHA-256:** `3f066a4865f354b7ef3b46cd9f0f5e67ed5e55f83c1fdd7d4391934646c87f99` (2,106,538 bytes)
 **Download:** https://github.com/shimmercode/maryam-roshan/raw/arena/0bb4a5cc-maryam-roshan/MaryamRoshan-Full-Release-0.3.0.zip
 **Full step-by-step guide:** `MaryamRoshan-cPanel-Deployment-Guide.md` (in repository)
 
@@ -15,7 +15,7 @@ Status legend: PASS / FAIL / BLOCKED / NOT TESTED — deployment on a real cPane
 ```bash
 sha256sum MaryamRoshan-Full-Release-0.3.0.zip
 # must print:
-# 9f64379dbf1b23fb196065dbf2e2d8d46e46acb488295882d537606d69199706
+# 3f066a4865f354b7ef3b46cd9f0f5e67ed5e55f83c1fdd7d4391934646c87f99
 ```
 
 ## 2. cPanel no-SSH deployment (summary)

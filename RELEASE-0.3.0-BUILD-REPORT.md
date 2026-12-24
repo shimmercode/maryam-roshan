@@ -2,8 +2,8 @@
 
 **Identity:** Maryam Roshan / مریم روشن
 **Release:** `MaryamRoshan-Full-Release-0.3.0.zip`
-**SHA-256:** `9f64379dbf1b23fb196065dbf2e2d8d46e46acb488295882d537606d69199706`
-**Size:** 2,106,528 bytes · **Entries:** 411 · **Zip integrity:** testzip OK
+**SHA-256:** `3f066a4865f354b7ef3b46cd9f0f5e67ed5e55f83c1fdd7d4391934646c87f99`
+**Size:** 2,106,538 bytes · **Entries:** 411 · **Zip integrity:** testzip OK
 **Download:** https://github.com/shimmercode/maryam-roshan/raw/arena/0bb4a5cc-maryam-roshan/MaryamRoshan-Full-Release-0.3.0.zip
 **Release page:** https://github.com/shimmercode/maryam-roshan/releases/tag/v0.3.0
 **Date:** 2026-12-10 (1405/09/19)

@@ -60,5 +60,5 @@ DirectoryIndex index.php
     ExpiresByType font/woff2 "access plus 365 days"
 </IfModule>
 
-php_value upload_max_filesize 6M
-php_value post_max_size 8M
+php_value upload_max_filesize 32M
+php_value post_max_size 40M

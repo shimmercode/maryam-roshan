@@ -1,0 +1,27 @@
+== drop + recreate test DB + clear install lock + pristine storage ==
+== GET /install (welcome) ==
+PASS: /install welcome = 200
+== GET /install/requirements ==
+PASS: /install/requirements = 200
+== POST /install/database (migrate) ==
+PASS: db-step csrf
+PASS: /install/database -> 302 (migrated)
+== POST /install/admin (create admin + lock) ==
+PASS: admin-step csrf
+PASS: /install/admin -> 302 (locked)
+PASS: /install/finish = 200
+== schema integrity: table count ==
+PASS: tables created = 130 (>=100)
+== admin user seeded ==
+PASS: admin 09121110001 seeded
+== /install locked after install (403) ==
+PASS: /install after install = 403
+== admin login (JSON) ==
+PASS: admin login success
+== admin dashboard ==
+PASS: /admin = 200
+== wizard surfaces reachable ==
+PASS: /admin/system/upgrade = 200
+PASS: /admin/import/legacy = 200
+----------------------------------------
+RESULT: PASS=14 FAIL=0

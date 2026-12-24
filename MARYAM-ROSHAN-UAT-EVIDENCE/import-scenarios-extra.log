@@ -1,0 +1,63 @@
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: login
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+== I16 oversize file ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I16 oversize rejected: <br />
+<b>Warning</b>:  POST Content-Length of 34603351 bytes exceeds the limit of 8388608 bytes in <b>Unknown</b> on line <b>0</b><br />
+{"
+== I17 unknown input_type ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I17 rejected: {"success":false,"error":{"code":"PREFLIGHT_FAILED","message":"نوع ورودی نامعتبر است.","details":{"errors":["نوع ورودی نامعتبر 
+== I18 missing required mapping ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I18 rejected: {"success":false,"error":{"code":"BATCH_NOT_FOUND","message":"دسته ورود اطلاعات پیدا نشد."}}
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+== I19 quarantine jsonl exists ==
+PASS: I19 quarantine file: c5d12dfa-40ac-4083-9fac-482bb31a6744.jsonl
+== I20 status endpoint ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I20 status ok
+== I21 cancel pending batch ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I21 cancel ok
+== I22 sha dedup across filenames ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I22 sha-256 dedup across names
+== I23 quoted commas in CSV ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I23 quoted csv parsed (1 row)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+== I24 header-only (0 data rows) ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I24 total_rows=0 handled
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+== I25 corrupt xlsx ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: I25 clean error: {"success":false,"error":{"code":"PREFLIGHT_FAILED","message":"فایل اکسل قابل باز شدن نیست.","details":{"errors":["فایل اکسل قا�
+== I26 CAP at 5000 rows ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+imported=5001
+PASS: I26 5001 rows chunked (>=13 rounds) + all present in DB (no loss/truncation)
+----------------------------------------
+IMPORT EXTRA: PASS=12 FAIL=0

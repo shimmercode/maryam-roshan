@@ -1,0 +1,174 @@
+{
+ "pass": 28,
+ "fail": 0,
+ "results": [
+  {
+   "page": "login",
+   "width": 360,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/login-360-small.png"
+  },
+  {
+   "page": "dashboard",
+   "width": 360,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/dashboard-360-small.png"
+  },
+  {
+   "page": "upgrade",
+   "width": 360,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/upgrade-360-small.png"
+  },
+  {
+   "page": "import",
+   "width": 360,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/import-360-small.png"
+  },
+  {
+   "page": "login",
+   "width": 390,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/login-390-iphone.png"
+  },
+  {
+   "page": "dashboard",
+   "width": 390,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/dashboard-390-iphone.png"
+  },
+  {
+   "page": "upgrade",
+   "width": 390,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/upgrade-390-iphone.png"
+  },
+  {
+   "page": "import",
+   "width": 390,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/import-390-iphone.png"
+  },
+  {
+   "page": "login",
+   "width": 430,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/login-430-large-phone.png"
+  },
+  {
+   "page": "dashboard",
+   "width": 430,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/dashboard-430-large-phone.png"
+  },
+  {
+   "page": "upgrade",
+   "width": 430,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/upgrade-430-large-phone.png"
+  },
+  {
+   "page": "import",
+   "width": 430,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/import-430-large-phone.png"
+  },
+  {
+   "page": "login",
+   "width": 768,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/login-768-tablet.png"
+  },
+  {
+   "page": "dashboard",
+   "width": 768,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/dashboard-768-tablet.png"
+  },
+  {
+   "page": "upgrade",
+   "width": 768,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/upgrade-768-tablet.png"
+  },
+  {
+   "page": "import",
+   "width": 768,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/import-768-tablet.png"
+  },
+  {
+   "page": "login",
+   "width": 1366,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/login-1366-laptop.png"
+  },
+  {
+   "page": "dashboard",
+   "width": 1366,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/dashboard-1366-laptop.png"
+  },
+  {
+   "page": "upgrade",
+   "width": 1366,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/upgrade-1366-laptop.png"
+  },
+  {
+   "page": "import",
+   "width": 1366,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/import-1366-laptop.png"
+  },
+  {
+   "page": "login",
+   "width": 1440,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/login-1440-desktop.png"
+  },
+  {
+   "page": "dashboard",
+   "width": 1440,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/dashboard-1440-desktop.png"
+  },
+  {
+   "page": "upgrade",
+   "width": 1440,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/upgrade-1440-desktop.png"
+  },
+  {
+   "page": "import",
+   "width": 1440,
+   "overflow": 0,
+   "fatal": false,
+   "shot": "/home/user/qa/evidence/ui/screenshots/import-1440-desktop.png"
+  }
+ ]
+}

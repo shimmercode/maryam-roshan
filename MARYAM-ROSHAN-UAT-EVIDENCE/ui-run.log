@@ -1,0 +1,30 @@
+PASS: browser login -> http://127.0.0.1:8642/admin
+PASS: login@360: no overflow, screenshot saved
+PASS: dashboard@360: no overflow, screenshot saved
+PASS: upgrade@360: no overflow, screenshot saved
+PASS: import@360: no overflow, screenshot saved
+PASS: nav toggle present @360
+PASS: login@390: no overflow, screenshot saved
+PASS: dashboard@390: no overflow, screenshot saved
+PASS: upgrade@390: no overflow, screenshot saved
+PASS: import@390: no overflow, screenshot saved
+PASS: nav toggle present @390
+PASS: login@430: no overflow, screenshot saved
+PASS: dashboard@430: no overflow, screenshot saved
+PASS: upgrade@430: no overflow, screenshot saved
+PASS: import@430: no overflow, screenshot saved
+PASS: nav toggle present @430
+PASS: login@768: no overflow, screenshot saved
+PASS: dashboard@768: no overflow, screenshot saved
+PASS: upgrade@768: no overflow, screenshot saved
+PASS: import@768: no overflow, screenshot saved
+PASS: login@1366: no overflow, screenshot saved
+PASS: dashboard@1366: no overflow, screenshot saved
+PASS: upgrade@1366: no overflow, screenshot saved
+PASS: import@1366: no overflow, screenshot saved
+PASS: login@1440: no overflow, screenshot saved
+PASS: dashboard@1440: no overflow, screenshot saved
+PASS: upgrade@1440: no overflow, screenshot saved
+PASS: import@1440: no overflow, screenshot saved
+----------------------------------------
+UI RESULT: PASS=28 FAIL=0

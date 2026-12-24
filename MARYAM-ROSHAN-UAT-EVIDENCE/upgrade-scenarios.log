@@ -1,0 +1,181 @@
+== U1 upgrade page ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U1 page 200
+== U2 initial state ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U2 state shape ok (status+stages)
+== U3..U5 full run to completion (14 stages) ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+steps=15
+PASS: U3 run completes ok+done in 15 steps
+== U4 state file valid JSON with history ==
+PASS: U4 state file valid JSON
+== U5 report okCount = 14 ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+stages= 14 / 14
+PASS: U5 report 14/14
+== U6 version recorded 0.3.0 ==
+PASS: U6 installed.lock version=0.3.0
+== U7 integrity tables >= 130 ==
+PASS: U7 tables=155 >=130
+== U8 backup created ==
+PASS: U8 backup: index.html
+== U9 rerun when done ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U9 idempotent rerun -> done
+== U10 no HELD locks after completion (disk markers are by design) ==
+PASS: U10 orchestrator flock FREE (markers on disk = idempotency design)
+== U11 flock contention: hold orchestrator.lock ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U11 concurrent run answered JSON (ok-state): {"success":true,"data":{"ok":true,"done":true,"state":{"run_id":"95007a6372e055e8","status":"COMPLET
+== U12-U15 controlled failure: bad SQL file ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+failure-run: steps=11 last={"success":true,"data":{"ok":false,"done":true,"state":{"run_id":"63c1458d43d4b4f1","status":"FAILED","current_stage":10,"percent":71,"target_version":"0.3.0","created_at":"2026-12-24T15:38:58+03:30","updated_at":"2026-1
+PASS: U12 bad SQL -> ok:false (FAILED state)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U13 state exposes failure
+== U14 retry still fails while bad file present ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U14 retry endpoint responds ({"success":true,"data":{"ok":true,"state":{"run_id":"63c1458d43d4b4f1","status":"RUNNING","current_stage":10,"percent":7)
+== U15 remove bad file -> retry succeeds ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U15 recovery run completes
+== U16 version_compare regression: current 9.9.9 ==
+lock version -> 9.9.9
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U16 answered JSON without fatal: {"success":true,"data":{"ok":true,"done":false,"state":{"run_id":"50d60fd3b4074136","status":"RUNNING","current_stage":0,"percent":7,"target
+== U17 reset clears state ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U17 reset -> state reinitialized (IDLE)
+== U18 parallel run posts ==
+PASS: U18 parallel runs left valid state JSON
+== U19 run endpoint rejects missing CSRF ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U19 CSRF enforced (419)
+== U20 final: full run leaves 14/14 + locks clean ==
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+curl: /home/user/local/toolchain/lib/libcurl.so.4: no version information available (required by curl)
+PASS: U20 final run ok + flock free
+----------------------------------------
+UPGRADE SCENARIOS: PASS=20 FAIL=0
