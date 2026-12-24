@@ -150,3 +150,44 @@ Full evidence: **PDF-CAPABILITY-ACCEPTANCE.md**. No source change → no patch r
 
 *No production deployment, no real customer import, and no real SMS is declared without its
 respective access/authorization. Every status above points to reproducible evidence.*
+
+---
+
+# FINAL CLOSURE ROUND (2026-12-24, third pass) — acceptance matrix refresh
+
+## Release integrity (re-verified this round)
+
+| Check | Result |
+|---|---|
+| Tag `v0.3.0` → `c25d559f46ba1c298d6a44faabd9444dbd3bdb71` | ✓ (remote tag matches; no force-push, no rewrite) |
+| ZIP SHA-256 = `3f066a4865f354b7ef3b46cd9f0f5e67ed5e55f83c1fdd7d4391934646c87f99`, 2,106,538 B | ✓ |
+| `release-manifest.json` + final manifest both match | ✓ (programmatic compare) |
+| `a3e2454` = development/evidence commit **after** release (`c25d559` is its ancestor) | ✓ release history intact |
+| Tracked tree clean; old-SHA sweep in all reports = 0 hits; all key reports carry final SHA | ✓ |
+| Release ZIP / tag / source untouched this round | ✓ (no modification, no rebuild) |
+
+## Blocker dispositions (this round)
+
+| Blocker | Action taken this round | Disposition |
+|---|---|---|
+| BLK-001 real XLSX | connector re-checked live → **disabled**; no Drive call, no unrelated-file search, no fabricated data | **OPEN** — awaiting exact workbook upload/authorized link |
+| BLK-002 live cPanel | no host credentials/access provided → preflight not run against a host; local staging still never labelled live | **OPEN** — tooling ready (`cpanel-preflight.sh` artifact self-test 4/4 PASS) |
+| BLK-003 real SMS | no credentials/authorization provided → no real send attempted; secrets never printed/committed (env-only design re-confirmed) | **OPEN** — MOCK VERIFIED / REAL CONDITIONAL retained |
+| PDF | accepted decision preserved verbatim: server-side PDF = NOT APPLICABLE; browser print HTML not described as server-generated PDF | **CLOSED (NOT APPLICABLE)** |
+
+## ACCEPTANCE MATRIX (updated, evidence-backed)
+
+| # | Dimension | Status | Evidence |
+|---|---|---|---|
+| 1 | Release integrity | **VERIFIED** | tables above; tag `c25d559`, SHA `3f066a48…`, manifests MATCH, history intact |
+| 2 | Synthetic data QA | **QA VERIFIED — SYNTHETIC DATA** | suites 425/425, import 26/26, install 14/14, reconciliation Δ=0 (in-repo logs) |
+| 3 | Real customer data QA | **CONDITIONAL — EXTERNAL BLOCKERS REMAIN** | connector disabled (re-checked this round); CUSTOMER-XLSX-VALIDATION.md |
+| 4 | Staging deployment | **STAGING VERIFIED** | 109/0 + UAT 19/19 + upgrade 20/20 (MARYAM-ROSHAN-DEPLOYMENT-EVIDENCE/) |
+| 5 | Live cPanel deployment | **CONDITIONAL — EXTERNAL BLOCKERS REMAIN** | no host access; `cpanel-preflight.sh` + GO-LIVE-CHECKLIST.md ready |
+| 6 | Mock SMS | **QA VERIFIED — SYNTHETIC DATA** | sms-mock 10/10; script preserved `qa-tools/qa_sms_mock.sh` |
+| 7 | Real SMS | **CONDITIONAL — EXTERNAL BLOCKERS REMAIN** | no credentials/authorization; no message sent |
+| 8 | PDF capability | **NOT APPLICABLE** | PDF-CAPABILITY-ACCEPTANCE.md (0 requirement hits across 4 corpora) |
+| 9 | **Overall go-live readiness** | **CONDITIONAL — EXTERNAL BLOCKERS REMAIN** | items 3, 5, 7 open — all solvable-by-us work closed; nothing converted to PASS without access |
+
+**No external test was converted to PASS. v0.3.0 was not modified. No credentials, customer data, or
+deployment evidence were fabricated.**
