@@ -70,3 +70,22 @@ Screenshots: `evidence/staging/screenshots/` (login, dashboard, import — real 
 - **Staging: STAGING VERIFIED** (this environment — disposable, from the actual artifact).
 - **Production/cPanel live: CONDITIONAL — EXTERNAL BLOCKERS REMAIN** (BLK-002: no cPanel host or
   credentials in sandbox; guide above is reproducible when access is granted).
+
+---
+
+## 5. Update — blocker-closure round (2026-12-24, second pass)
+
+- **Reproducible tooling added to the repo:**
+  - `cpanel-preflight.sh` — read-only preflight for the target host (artifact SHA/size/integrity/411
+    entries; PHP ≥8.2 + extensions; upload limits; session path; DB connect + version via env-only
+    credentials; rewrite/.htaccess; storage perms + web-denial; HTTPS; cron entries; error-log
+    location). Self-test this round: **artifact mode 4/4 PASS** (SHA/size/integrity/entries); host
+    mode correctly reports missing tooling in the current sandbox (no PHP CLI here) — it must be run
+    on the real cPanel host for host-side PASSes.
+  - `GO-LIVE-CHECKLIST.md` — full deployment sequence (17 steps) + verified-asset table.
+- **Local staging is still NOT called live cPanel** — statuses unchanged:
+  - Staging: **STAGING VERIFIED** (109/0, preserved log `MARYAM-ROSHAN-DEPLOYMENT-EVIDENCE/staging-run.log`).
+  - Live cPanel: **CONDITIONAL — EXTERNAL BLOCKERS REMAIN (BLK-002)** — awaiting authorized host
+    access; no production changes made or claimed.
+- Evidence separation: release evidence = commits ≤ `22a0da2` + tag `v0.3.0`; this round's tooling and
+  report updates = subsequent development evidence (new commit), release untouched.

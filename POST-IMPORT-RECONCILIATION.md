@@ -56,3 +56,13 @@ Full log: `evidence/staging/s7-uat.log` (**UAT 19/19**) + `evidence/uat.md` (can
 
 - **Synthetic post-import validation: QA VERIFIED — SYNTHETIC DATA.**
 - **Real customer data reconciliation: CONDITIONAL — EXTERNAL BLOCKERS REMAIN (BLK-001).**
+
+---
+
+## 5. Update — blocker-closure round (2026-12-24, second pass)
+
+- No new import runs this round: real workbook still unavailable (BLK-001) and the sandbox test
+  toolchain was reset — **all numbers above remain as recorded**, with in-repo evidence preserved
+  (`MARYAM-ROSHAN-UAT-EVIDENCE/`, `MARYAM-ROSHAN-DEPLOYMENT-EVIDENCE/`, commits ≤ `22a0da2`).
+- Statuses unchanged: synthetic reconciliation = **QA VERIFIED — SYNTHETIC DATA** (Δ=0 across 10
+  runs); real-workbook reconciliation = **CONDITIONAL — EXTERNAL BLOCKERS REMAIN**.

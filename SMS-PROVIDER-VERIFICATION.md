@@ -54,3 +54,19 @@ messages will be sent without that explicit authorization.**
 - **Mock/provider integration: QA VERIFIED — SYNTHETIC DATA** (10/10, zero outbound messages).
 - **Real SMS delivery: CONDITIONAL — EXTERNAL BLOCKERS REMAIN** (BLK-003: credentials + send
   authorization unavailable).
+
+---
+
+## 5. Update — blocker-closure round (2026-12-24, second pass)
+
+- **Static re-review executed against SOURCE A in this round** (`ref/source-v2/…/app/services/sms/`):
+  endpoints `api.kavenegar.com` + `rest.payamak-panel.com` present; `HttpClient` timeout=10 s,
+  `CURLOPT_SSL_VERIFYPEER=true`; credentials 100 % `Env::get` (no hardcoding); OTP still
+  architecture-ready (no live caller); provider files unchanged (5 files).
+- **Mock tests preserved in-repo:** `qa-tools/qa_sms_mock.sh` (10 checks M1–M10, parameterized
+  `PKG=` for any extracted release tree, never sends real messages). Last execution evidence:
+  `MARYAM-ROSHAN-DEPLOYMENT-EVIDENCE/sms-mock-results.md` = **10/10 PASS** on this SHA.
+  (Current sandbox has no PHP toolchain — re-run lands with the next env/host execution.)
+- **BLK-003 still OPEN:** no credentials + no send authorization → no live delivery claimed.
+  Statuses unchanged: mock = **QA VERIFIED — SYNTHETIC DATA**; real SMS = **CONDITIONAL —
+  EXTERNAL BLOCKERS REMAIN**.

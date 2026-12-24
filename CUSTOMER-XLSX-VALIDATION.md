@@ -58,3 +58,17 @@ DB (`maryam_xlsx_test`) — never against production:
 
 No real customer data has been accessed, copied, or transmitted anywhere in this cycle. When the real
 file arrives it stays inside the sandbox workspace; no external services receive it.
+
+---
+
+## 6. Update — blocker-closure round (2026-12-24, second pass)
+
+| Check | Result |
+|---|---|
+| Google Drive connector | **re-checked live: `status: disabled`** (still off; no Drive call made, no file searched) |
+| Fabrication/substitution | none — no customer data invented |
+| Harness status | validation pipeline spec unchanged (§3); in-sandbox test toolchain was reset by the platform this round — evidence of all prior runs is preserved in-repo (commit `22a0da2` and earlier); re-execution happens when the workbook arrives |
+| **BLK-001** | **STILL OPEN** — awaiting: connector activation + exact workbook link **or** file upload |
+
+**To the user:** turn **google_drive** on and give the exact customer workbook reference (or upload
+the file). Everything else in this report is ready to run immediately.
