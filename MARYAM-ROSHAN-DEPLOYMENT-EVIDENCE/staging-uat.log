@@ -1,0 +1,36 @@
+PASS: 1. Login as salon owner
+--- step 2: dashboard ---
+PASS: 2. Dashboard 200 with KPI/chart markup (8 hits)
+--- step 3: create customer ---
+PASS: 3. Customer created (id=4, count 3->4)
+--- step 4: customer search finds them ---
+PASS: 4. Search by mobile returns customer
+--- step 5: services catalog readable ---
+PASS: 5. Services page 200, 11 services in DB
+--- step 6: book appointment ---
+PASS: 6. Appointment booked (id=1, http=200)
+--- step 7: appointment in list + status -> CHECKED_IN ---
+PASS: 7a. List shows booking
+PASS: 7. Status -> CHECKED_IN persisted (http=200)
+--- step 8: complete appointment ---
+PASS: 8. Appointment COMPLETED
+--- step 9: invoice + payment ---
+PASS: 9. Invoice #1 + 1 payment(s) recorded (http=200)
+--- step 10: invoice + transaction visible in lists ---
+PASS: 10a. Invoices list renders
+PASS: 10b. Invoice detail shows payment record
+PASS: 10c. Inventory transactions page 200
+--- step 11: reports ---
+PASS: 11. Appointments report 200
+--- step 12: settings update ---
+PASS: 12. salon_name persisted (http=302)
+--- step 13: loyalty points on invoice ---
+PASS: 13. Loyalty +10 recorded (points=174990)
+--- step 14: wizard backup artifact visible to owner ---
+PASS: 14. Backups page lists wizard backup (3 refs)
+--- step 15: logout invalidates session ---
+PASS: 15. After logout /admin -> 302
+--- failure scenario: invalid booking must not corrupt data ---
+PASS: F1. Invalid booking rejected (422), data untouched (appt=1, cust=4)
+----------------------------------------
+UAT RESULT: PASS=19 FAIL=0

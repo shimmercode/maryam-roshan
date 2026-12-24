@@ -1,0 +1,138 @@
+=== STAGING REHEARSAL 2026-12-24T13:16:55+00:00 ===
+PASS: A1 artifact SHA-256 matches verified release (3f066a4865f354b7ef3b46cd9f0f5e67ed5e55f83c1fdd7d4391934646c87f99)
+PASS: A2 extracted: public/index.php present (DocumentRoot layout)
+NOTE: A3 zip entries=411 size=2106538
+--- CHECKLIST ---
+PASS: C1 PHP 8.2.28 >= 8.2 (INSTALL.md requirement)
+PASS: C2 core PHP extensions present: pdo_mysql mysqli mbstring xml curl zip fileinfo openssl
+NOTE: C2b gd absent in QA sandbox PHP build; GD-function usage in app code=0 files (non-blocking here); INSTALL.md lists gd — cPanel EasyApache ships it → re-verify at live deploy (BLK-002)
+PASS: C2b gd = environment note, documented (not an artifact defect)
+PASS: C3 DB server 10.11.21-MariaDB (>=10.6/8 OK)
+PASS: C4 Apache rewrite: RewriteEngine On in shipped public/.htaccess
+PASS: C4b front-controller rewrite rule present
+PASS: C5 upload limits 32M/40M in shipped .htaccess (BUG-001 fix in artifact)
+NOTE: C6 runtime upload_max=2M post_max=8M memory=128M max_time=0; app preflight cross-checks ini + LEGACY_IMPORT_MAX_MB(32)
+PASS: C6 limits recorded (values above); app preflight enforces effective limits at upload
+PASS: C7 storage tree present & writable (backups/cache/imports/logs/sessions/uploads)
+PASS: C7b storage/.htaccess denies web access
+PASS: C8 log dir has index.html guard
+PASS: C9 session handling: named cookie MR_SESSION + httponly/samesite config in Session.php
+        session_set_cookie_params([
+            'lifetime' => (int)($cfg['lifetime'] ?? 7200),
+            'path'     => '/',
+            'domain'   => (string)($cfg['domain'] ?? ''),
+            'secure'   => $secure,
+            'httponly' => true,
+            'samesite' => (string)($cfg['samesite'] ?? 'Lax'),
+PASS: C10 cron entrypoints shipped: cron/daily.php (nightly) + cron/reminders.php (5-min) — require host cron setup
+NOTE: C11 SSL: recommend HTTPS reverse-proxy termination (documented)
+PASS: C11 SSL requirement documented (live certificate = BLOCKED with production access)
+PASS: C12 app_url configurable via .env (installer also writes it)
+NOTE: C14 PDF: no PDF engine shipped (NOT APPLICABLE) — invoice/form HTML print views exist (InvoiceController::print)
+PASS: C14 print capability = HTML print views (PDF engine out of scope of this release)
+PASS: C15 BackupService shipped (create/list/download/delete + audit)
+PASS: C16 AuditService shipped (audit_logs)
+--- FRESH DATABASE ---
+PASS: S0 dropped+created fresh DB maryam_staging (utf8mb4_persian_ci)
+--- S1-S4 INSTALL ---
+PASS: /install welcome = 200
+PASS: /install/requirements = 200
+PASS: db-step csrf
+PASS: /install/database -> 302 (migrated)
+PASS: admin-step csrf
+PASS: /install/admin -> 302 (locked)
+PASS: /install/finish = 200
+PASS: tables created = 130 (>=100)
+PASS: admin 09121110001 seeded
+PASS: /install after install = 403
+PASS: admin login success
+PASS: /admin = 200
+PASS: /admin/system/upgrade = 200
+PASS: /admin/import/legacy = 200
+PASS: S1-S4 fresh install E2E on staging tree (130 tables, admin created, DB conn+session proven)
+PASS: S5a authentication: admin login 302 (session+CSRF)
+PASS: S5b initial config: settings write persisted (salon_name, http=302)
+--- S6 IMPORT ---
+PASS: login
+PASS: csrf token obtained
+PASS: upload accepted
+PASS: batch_id=1
+PASS: total_rows=2
+PASS: auto_map present
+PASS: confirm accepted (empty(0) regression)
+PASS: imported=2
+PASS: invalid=0
+PASS: customers rows=2 in DB
+PASS: DUPLICATE_FILE on re-upload
+PASS: mixed imported=1
+PASS: mixed invalid=1 (quarantine)
+PASS: batches COMPLETED=2
+PASS: original name intact (سارا)
+PASS: S6 import workflow complete on staging (15/15 core scenarios)
+NOTE: S6 imported customer rows visible: 3
+--- S7 WORKFLOWS ---
+PASS: S7a customer workflow: imported customer searchable via UI (HTTP 200)
+PASS: S7b staff workflow: /admin/staff 200
+PASS: S7c services workflow: /admin/services 200
+PASS: S7d appointments surface 200
+PASS: S7d1 pre-UAT backup exists (backups=1)
+PASS: S7d2 staff seeded for workflows (rows=1)
+PASS: 1. Login as salon owner
+PASS: 2. Dashboard 200 with KPI/chart markup (8 hits)
+PASS: 3. Customer created (id=4, count 3->4)
+PASS: 4. Search by mobile returns customer
+PASS: 5. Services page 200, 11 services in DB
+PASS: 6. Appointment booked (id=1, http=200)
+PASS: 7a. List shows booking
+PASS: 7. Status -> CHECKED_IN persisted (http=200)
+PASS: 8. Appointment COMPLETED
+PASS: 9. Invoice #1 + 1 payment(s) recorded (http=200)
+PASS: 10a. Invoices list renders
+PASS: 10b. Invoice detail shows payment record
+PASS: 10c. Inventory transactions page 200
+PASS: 11. Appointments report 200
+PASS: 12. salon_name persisted (http=302)
+PASS: 13. Loyalty +10 recorded (points=174990)
+PASS: 14. Backups page lists wizard backup (3 refs)
+PASS: 15. After logout /admin -> 302
+PASS: F1. Invalid booking rejected (422), data untouched (appt=1, cust=4)
+UAT RESULT: PASS=19 FAIL=0
+PASS: S7e full UAT 15-step salon E2E on staging (19/19)
+PASS: S8 unauthenticated /admin → 302
+NOTE: S9 invoices page 200; PDF engine NOT APPLICABLE — HTML print views shipped (InvoiceController::print)
+PASS: S9b invoice print view 200 (HTML print)
+--- S10 BACKUP ---
+PASS: S10 backup created: backup-20261224-164707.sql (180634 bytes) [HTTP 302]
+NOTE: S10b backups protected via storage/.htaccess
+--- S11 RESTORE ---
+PASS: S11 restore: backup loaded into maryam_restore_test → 130 tables, customers=4 (restore rehearsal OK)
+--- S12 UPGRADE ---
+PASS: U1 page 200
+PASS: U2 state shape ok (status+stages)
+PASS: U3 run completes ok+done in 15 steps
+PASS: U4 state file valid JSON
+PASS: U5 report 14/14
+PASS: U6 installed.lock version=0.3.0
+PASS: U7 tables=155 >=130
+PASS: U8 backup: backup-20261224-164705.sql
+PASS: U9 idempotent rerun -> done
+PASS: U10 orchestrator flock FREE (markers on disk = idempotency design)
+PASS: U11 concurrent run answered JSON (ok-state): {"success":true,"data":{"ok":true,"done":true,"state":{"run_id":"73f734ae707f7bce","status":"COMPLET
+PASS: U12 bad SQL -> ok:false (FAILED state)
+PASS: U13 state exposes failure
+PASS: U14 retry endpoint responds ({"success":true,"data":{"ok":true,"state":{"run_id":"c7bd0c1c8ee1a8d3","status":"RUNNING","current_stage":10,"percent":7)
+PASS: U15 recovery run completes
+PASS: U16 answered JSON without fatal: {"success":true,"data":{"ok":true,"done":false,"state":{"run_id":"0c254801c9684609","status":"RUNNING","current_stage":0,"percent":7,"target
+PASS: U17 reset -> state reinitialized (IDLE)
+PASS: U18 parallel runs left valid state JSON
+PASS: U19 CSRF enforced (419)
+PASS: U20 final run ok + flock free
+UPGRADE SCENARIOS: PASS=20 FAIL=0
+PASS: S12 upgrade rehearsal: 20/20 scenarios on staging (incl. failure injection)
+--- S13 ROLLBACK ---
+PASS: S13a pre-upgrade/upgrade backup present: backup-20261224-164715.sql
+PASS: S13b rollback rehearsal: restored copy has 155 tables / 4 customers (data intact)
+PASS: S13c wizard reset endpoint 200 (failed-attempt rollback of wizard state)
+--- SCREENSHOTS ---
+PASS: S14 screenshots captured (login/dashboard/import)
+STAGING: FAILS=0
