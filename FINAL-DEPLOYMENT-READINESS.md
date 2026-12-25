@@ -191,3 +191,25 @@ respective access/authorization. Every status above points to reproducible evide
 
 **No external test was converted to PASS. v0.3.0 was not modified. No credentials, customer data, or
 deployment evidence were fabricated.**
+
+---
+
+# BLK-001 real-data closure round (2026-12-25, fourth pass)
+
+`google_drive` enabled by owner; exact files supplied directly (customers 8,979 rows; service
+matrices 314 + 156 rows). Validated, quarantined, and imported through the app's real pipeline
+(HTTP preview→commit **and** CLI `ImportService`, fresh DBs, identical results) on the isolated
+QA stack (php-wasm PHP 8.2 + app sqlite test driver; MySQL schema translated, 154 tables).
+Evidence: `MARYAM-ROSHAN-DEPLOYMENT-EVIDENCE/customer-import-results.md`; tooling: `qa-tools/blk001/`.
+
+| # | Dimension | Status (updated) | Basis |
+|---|---|---|---|
+| 3 | Real customer data QA | **CUSTOMER DATA VERIFIED — QA STACK** | 8,653 imported / 326 quarantined / 0 failed (HTTP + CLI); production MySQL re-run at deployment |
+| 9 | **Overall go-live readiness** | **CONDITIONAL — EXTERNAL BLOCKERS REMAIN** | BLK-002 (live cPanel) + BLK-003 (real SMS) still open; owner data actions below |
+
+New app finding **BUG-IMP-001**: import UI titles are Persian labels, importer requires English
+field-name headers — reproduced live (Persian-header file = 0 rows imported). Fix belongs in a
+separately-versioned patch release; **v0.3.0 remains unmodified** (tag `c25d559`, ZIP SHA unchanged).
+
+Owner actions now gating full go-live data use: surnames/names for 319 quarantined customers;
+prices for 79 services (+ durations for 5); credit/card/RFM migration decisions; category dedupe.

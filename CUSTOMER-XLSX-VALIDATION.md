@@ -72,3 +72,27 @@ file arrives it stays inside the sandbox workspace; no external services receive
 
 **To the user:** turn **google_drive** on and give the exact customer workbook reference (or upload
 the file). Everything else in this report is ready to run immediately.
+
+---
+
+## 7. Real-file round (2026-12-25) — BLK-001 CLOSED (QA stack)
+
+The connector was enabled and the owner supplied the exact files (no Drive search performed).
+
+| Check | Result |
+|---|---|
+| Files received | customers CSV (8,979 rows) + full service matrix (314 rows) + nail draft (156 rows); 2 duplicate pairs discarded |
+| Validation (app rules mirrored) | 8,653 customers importable; 326 quarantined (231 single-token names, 88 blank names, 6 bad mobiles, 2 duplicate mobiles) |
+| Import — HTTP pipeline (login→preview→commit) | part1 4,500 new/0 failed · part2 4,153 new/0 failed · services 85 new/0 failed |
+| Import — CLI `ImportService` (fresh DB) | identical counts; `COUNT(DISTINCT mobile)=8,653`; side rows (loyalty/wallet/notes) 8,653 each; quarantined mobiles in DB: 0 |
+| UI | customers list renders imported records (`MR-…` codes); detail page 500 on sqlite QA driver only (MySQL `CONCAT`/`GROUP_CONCAT SEPARATOR` — valid on prod MySQL, re-verify at deployment) |
+| Excluded columns | card numbers (sensitive, no target column), credit balances, RFM history — owner decisions pending |
+| **BUG-IMP-001 found** | UI shows Persian column titles, importer requires English field-name headers (template only) — Persian-header file imports 0 rows. For patch release; v0.3.0 untouched |
+
+Full masked evidence: `MARYAM-ROSHAN-DEPLOYMENT-EVIDENCE/customer-import-results.md`
+Reproduction tooling: `qa-tools/blk001/`
+
+**BLK-001 disposition: CLOSED as verified-import** (isolated QA DB, app's sqlite test driver;
+production MySQL re-run happens at deployment under BLK-002). Residual owner data actions
+(319 missing names, 79 service prices, balance/RFM decisions) are listed in the evidence file —
+they block *using* those rows/prices, not the verified import.
