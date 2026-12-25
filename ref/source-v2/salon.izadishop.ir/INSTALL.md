@@ -1,7 +1,10 @@
 # نصب پورتال هوشمند مجموعه مریم روشن
 
-نسخه‌ای که در این بسته است با ۲۰۲ تست موفق و پایگاه دادهٔ کامل (۱۴۱ جدول
-همراه با داده‌های نمونه) گرفته شده است.
+این بسته نسخهٔ **۰.۳.۱** است و دقیقاً همان فایل‌هایی را دارد که برای نصب
+لازم‌اند؛ همهٔ مسیرهای اشاره‌شده در این راهنما داخل همین بسته موجودند.
+(نصب وب هم در دسترس است: کافی است DocumentRoot روی `public/` باشد و مرورگر
+را به `/install` ببرید — بررسی پیش‌نیازها، ساختار پایگاه داده، مهاجرت‌ها و
+ایجاد مدیر از همان‌جا انجام می‌شود.)
 
 ## پیش‌نیازها
 
@@ -25,18 +28,27 @@ sudo apt-get install -y php-cli php-mysql php-mbstring php-xml php-gd php-curl m
 sudo mariadb -e "CREATE DATABASE maryam_roshan CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 sudo mariadb -e "CREATE USER 'mr'@'localhost' IDENTIFIED BY 'mrpass';"
 sudo mariadb -e "GRANT ALL ON maryam_roshan.* TO 'mr'@'localhost'; FLUSH PRIVILEGES;"
-
-# دامپ کامل شامل ساختار و داده‌های نمونه
-sudo mariadb --default-character-set=utf8mb4 maryam_roshan < database/dumps/maryam_roshan_full.sql
 ```
 
-> **مهم:** پرچم `--default-character-set=utf8mb4` را حذف نکنید. بدون آن
-> متن‌های فارسی به‌صورت نامفهوم وارد پایگاه داده می‌شوند.
+> **مهم:** پرچم `--default-character-set=utf8mb4` را در همهٔ دستورات زیر
+> حذف نکنید. بدون آن متن‌های فارسی به‌صورت نامفهوم وارد پایگاه داده می‌شوند.
 
-اگر می‌خواهید پایگاه دادهٔ خالی و بدون دادهٔ نمونه بسازید، به‌جای دامپ بالا
-فایل‌های `database/schema.sql`، `database/seeds.sql`، سپس
-`database/upgrade_*.sql` و در پایان همهٔ فایل‌های `database/modules/*.sql`
-را به‌ترتیب اجرا کنید.
+سپس فایل‌های SQL داخل بسته را به‌ترتیب اجرا کنید (ساختار، داده‌های پایه،
+مهاجرت‌های نسخه‌ای و در پایان ماژول‌ها):
+
+```bash
+for f in database/schema.sql database/seeds.sql database/upgrade_*.sql; do
+  sudo mariadb --default-character-set=utf8mb4 maryam_roshan < "$f"
+done
+for f in database/modules/*.sql; do
+  sudo mariadb --default-character-set=utf8mb4 maryam_roshan < "$f"
+done
+```
+
+> نصب خودکار (پیشنهادشده): به‌جای اجرای دستی بالا می‌توانید از نصب‌گر وب در
+> مسیر `/install` استفاده کنید؛ همان فایل‌ها را با همان ترتیب اجرا می‌کند
+> و در پایان مدیر نخست را می‌سازد و قفل نصب را فعال می‌کند. نصب‌گر پس از
+> اتمام، مسیر نصب را می‌بندد و اجرای دوباره ممکن نیست.
 
 ## ۲. پیکربندی
 

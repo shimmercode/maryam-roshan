@@ -27,6 +27,70 @@ final class ImportService
         'products'  => ['sku' => 'کد کالا', 'name' => 'نام محصول', 'unit' => 'واحد', 'purchase_price' => 'قیمت خرید', 'sale_price' => 'قیمت فروش', 'quantity' => 'موجودی اولیه'],
     ];
 
+    /**
+     * Header aliases accepted on top of the canonical keys: the Persian
+     * titles documented in the UI (and used by the legacy spreadsheet
+     * exports) map to the same fields. Keys are matched after trimming and
+     * collapsing repeated whitespace; both Persian and Arabic letterforms
+     * of ی/ك are accepted via the alias list below.
+     *
+     * @var array<string, array<string, string>>
+     */
+    private const HEADER_ALIASES = [
+        'customers' => [
+            'نام' => 'first_name', 'نام خانوادگی' => 'last_name',
+            'موبایل' => 'mobile', 'تلفن همراه' => 'mobile', 'شماره موبایل' => 'mobile', 'تلفن' => 'mobile',
+            'ایمیل' => 'email', 'تاریخ تولد' => 'birth_date',
+            'جنسیت' => 'gender', 'یادداشت' => 'notes', 'توضیحات' => 'notes',
+        ],
+        'services' => [
+            'نام خدمت' => 'name', 'نام' => 'name', 'خدمت' => 'name',
+            'دسته' => 'category', 'دسته‌بندی' => 'category',
+            'قیمت' => 'price', 'مبلغ' => 'price',
+            'مدت (دقیقه)' => 'duration_minutes', 'مدت' => 'duration_minutes', 'زمان' => 'duration_minutes',
+            'بهای تمام‌شده' => 'cost',
+        ],
+        'products' => [
+            'کد کالا' => 'sku', 'کد' => 'sku',
+            'نام محصول' => 'name', 'نام' => 'name',
+            'واحد' => 'unit',
+            'قیمت خرید' => 'purchase_price',
+            'قیمت فروش' => 'sale_price',
+            'موجودی اولیه' => 'quantity', 'موجودی' => 'quantity',
+        ],
+    ];
+
+    /** Normalize a raw CSV header cell for alias matching. */
+    private static function normHeader(string $h): string
+    {
+        $h = str_replace(['ي', 'ك', '‌'], ['ی', 'ک', ' '], trim($h));
+        return (string)preg_replace('/\s+/', ' ', $h);
+    }
+
+    /**
+     * Map parsed rows (keyed by raw headers) onto canonical field keys for
+     * the given entity. Canonical English headers pass through unchanged;
+     * known Persian aliases are translated. Unknown headers are kept as-is
+     * (and simply ignored downstream), preserving prior behavior.
+     */
+    public static function mapHeaders(string $entity, array $rows): array
+    {
+        $aliases = self::HEADER_ALIASES[$entity] ?? [];
+        if ($aliases === []) {
+            return $rows;
+        }
+        $out = [];
+        foreach ($rows as $row) {
+            $mapped = [];
+            foreach ($row as $key => $value) {
+                $norm = self::normHeader((string)$key);
+                $mapped[$aliases[$norm] ?? $key] = $value;
+            }
+            $out[] = $mapped;
+        }
+        return $out;
+    }
+
     public static function template(string $entity): string
     {
         $cols = self::COLUMNS[$entity] ?? [];
@@ -76,6 +140,7 @@ final class ImportService
      */
     public static function validateRows(string $entity, array $rows): array
     {
+        $rows    = self::mapHeaders($entity, $rows);
         $valid   = [];
         $invalid = [];
         $db      = Database::instance();

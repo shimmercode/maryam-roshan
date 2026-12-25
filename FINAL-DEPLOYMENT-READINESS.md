@@ -213,3 +213,33 @@ separately-versioned patch release; **v0.3.0 remains unmodified** (tag `c25d559`
 
 Owner actions now gating full go-live data use: surnames/names for 319 quarantined customers;
 prices for 79 services (+ durations for 5); credit/card/RFM migration decisions; category dedupe.
+
+---
+
+## Fifth pass — FINAL PRODUCT COMPLETION (2026-12-25)
+
+Mission: determine whether v0.3.0 is genuinely complete; fix if not; prove with reproducible
+evidence; deliver a verified ZIP.
+
+**Findings:** v0.3.0 code is sound (suites re-executed 425/425 pre-patch), but three defects
+justified a patch release: DEF-01 (HIGH — Persian-header CSV import silently imported 0 rows),
+DEF-02 (install doc referenced a non-shipped dump), DEF-03 (stale test counts).
+
+**Action:** `MaryamRoshan-Final-Production-v0.3.1.zip` built from the same 411-file set
+(namelist identical to v0.3.0; exactly 6 files changed), SHA-256
+`25a4dd629fdb3b4bc61d5972a818e259d3fa583bc40e05d0d76bb8551fc9866d`.
+Suites re-run post-patch: **425/425**. Lint: 320 files, 0 errors. Clean-install rehearsal
+from the exact ZIP: login/session, install-lock (403), staff create, appointment +
+double-booking rejection, Persian-header import commit, backup — all PASS (3 sqlite-driver
+artifacts documented for MariaDB re-verification, not product defects).
+
+**Deliverables:** `FINAL-REQUIREMENTS-TRACEABILITY.md`, `FINAL-MODULE-COMPLETENESS-AUDIT.md`,
+`FINAL-UI-UX-ACCEPTANCE.md`, `FINAL-SECURITY-ACCEPTANCE.md`, `FINAL-QA-REPORT.md`,
+`FINAL-REGRESSION-REPORT.md`, `FINAL-TEST-MATRIX.md`, `FINAL-IMPORT-ACCEPTANCE.md`,
+`FINAL-CPANEL-INSTALLATION-GUIDE.md`, `CPANEL-COMPATIBILITY-REPORT.md`,
+`FINAL-INTEGRATION-ACCEPTANCE.md`, `FINAL-DEFECT-REGISTER.md`.
+
+**Overall: CONDITIONAL — READY TO INSTALL, EXTERNAL BLOCKERS REMAIN.**
+BLK-002 (live ParsPack cPanel + MariaDB verification) and BLK-003 (real SMS credentials +
+authorization) are unchanged external items. No critical/high software defect is open.
+v0.3.0 (tag `v0.3.0`, ZIP `3f066a48…`) remains immutable and untouched.

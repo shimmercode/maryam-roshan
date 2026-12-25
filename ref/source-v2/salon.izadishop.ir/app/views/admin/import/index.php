@@ -21,6 +21,8 @@ View::section('content');
                 <div class="mr-alert mr-alert--info mb-3">
                     فایل اکسل خود را با فرمت <strong>CSV UTF-8</strong> ذخیره کنید. حداکثر حجم: ۴ مگابایت.
                     ابتدا قالب نمونه را دانلود و ستون‌ها را مطابق آن تنظیم کنید.
+                    سرستون‌ها می‌توانند فارسی (مانند «نام»، «نام خانوادگی»، «موبایل») یا انگلیسی (مانند
+                    <code>first_name</code>، <code>last_name</code>، <code>mobile</code>) باشند؛ هر دو پذیرفته می‌شوند.
                 </div>
                 <div class="mr-field">
                     <label class="mr-label" for="entity">نوع اطلاعات <span class="req">*</span></label>
